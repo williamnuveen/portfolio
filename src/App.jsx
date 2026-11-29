@@ -43,7 +43,7 @@ const careerPages = {
     dates: 'Sept. 2022 – Dec. 2024',
     location: 'San Francisco, CA',
     tagline: 'Building the AI-driven robotic systems powering next-generation e-commerce fulfillment.',
-    heroImage: 'depal.jpg',
+    heroImage: 'Ocado_Robot_Picking.jpg',
     featuredHighlights: [0, 1, 4],
     highlights: [{"heading": "Highlights", "items": ["Core mechanical designer of Ocado's first AI-driven robotic depalletizing and palletizing system, from design through a proof-of-concept deployment at an Ocado fulfillment center.", "Raised robotic pick-and-place accuracy from 75% to 98% by selecting and integrating depth/RGB cameras, increasing successful picks per hour by ~30%.", "Co-designed an electromechanical end-effector (sensors, actuators, pneumatics) capable of handling cases up to 80 lb across a wider range of grocery items.", "Led hardware design and integration of a traveling trade-show version of Ocado's autonomous case-handling cell, integrated with 6 River Systems' pallet AMR.", "Managed cross-functional installation and integration of the San Francisco proof-of-concept depalletizing test cell, which led to funding approval for the program.", "Ran load calculations and structural FEA to anchor a 1,250 lb robot arm and pedestal to concrete, specifying anchors and adhesives to meet safety requirements."]}],
     sections: [
@@ -64,6 +64,7 @@ const careerPages = {
       },
       {
         heading: 'Lab Build',
+        photo: 'Ocado_Robot_Picking.jpg',
         body: `In 2024 I co-led a redesign of our San Francisco lab that fit a new depalletizing test cell alongside the existing robotic cells, comparing layouts on cost, timeline, and electrical changes and matching the arm, pallet, and tote positions of the production cell. I then led the hardware side of bringing that cell up: I broke the work into Jira tickets, coordinated daily testing with the software lead, and handled procurement, rigging and electrical work, anchoring the pedestal and fencing, wiring the safety systems and gripper peripherals, and installing the cameras and dress pack.\n\nTogether this gave me a complete view of taking a robotic system from feasibility study through lab build to its first deployment in Q4 2024.`
       }
     ],
@@ -759,20 +760,37 @@ const AboutSection = () => {
     const el = stage.current; if (!el) return;
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame = 0;
+    const rot = { 'xp-tl': -8, 'xp-bl': 6, 'xp-tr': 7, 'xp-br': -5 };
+    const svg = el.querySelector('.xp-lines');
+    let last = -1;
+    // Moves each part directly (compositor-only transform + opacity) instead of
+    // re-styling the whole section through a CSS variable on every frame.
+    const apply = p => {
+      if (Math.abs(p - last) < 0.002) return; last = p;
+      const q = 1 - p;
+      PARTS.forEach(part => {
+        const node = parts.current[part.key]; if (!node) return;
+        const vx = parseFloat(node.style.getPropertyValue('--vx')) || 0;
+        const vy = parseFloat(node.style.getPropertyValue('--vy')) || 0;
+        node.style.transform = `translate3d(${(vx * q * .92).toFixed(1)}px,${(vy * q * .92).toFixed(1)}px,0) scale(${(.55 + .45 * p).toFixed(3)}) rotate(${(q * rot[part.pos]).toFixed(2)}deg)`;
+        node.style.opacity = Math.min(1, .15 + p).toFixed(3);
+      });
+      if (svg) svg.style.opacity = Math.max(0, Math.min(1, (p - .55) * 2.2)).toFixed(3);
+    };
     const update = () => {
       frame = 0;
-      if (still || window.innerWidth <= 900) { el.style.setProperty('--p', 1); return; }
+      if (still || window.innerWidth <= 900) { apply(1); return; }
       const r = el.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -200 || r.top > vh + 200) return;
       const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.6)));
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.style.setProperty('--p', eased.toFixed(3));
+      apply(1 - Math.pow(1 - p, 3));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    el.classList.add('xp-live');
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+    const onResize = () => { last = -1; onScroll(); };
+    window.addEventListener('resize', onResize);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); cancelAnimationFrame(frame); };
   }, []);
 
   const active = open && aboutCategories[open];
@@ -810,7 +828,7 @@ const AboutSection = () => {
                 <button className="xp-photo" onClick={() => setOpen(p.key)}
                         onFocus={() => setHot(p.key)} onBlur={() => setHot(null)}
                         aria-label={`${p.key}: view ${aboutCategories[p.key].photos.length} photos`}>
-                  <Img src={p.cover} alt="" style={{ objectPosition: p.coverPos }} />
+                  <Img src={'covers/' + p.cover.replace(/\.[^.]+$/, '.jpg')} alt="" style={{ objectPosition: p.coverPos }} />
                   <span className="xp-count">{aboutCategories[p.key].photos.length} photos ↗</span>
                 </button>
                 <span className="xp-balloon" aria-hidden="true">{i + 1}</span>

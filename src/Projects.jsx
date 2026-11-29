@@ -23,8 +23,8 @@ const ContactBand = () => (
 export const ProjectPage = ({ slug }) => {
   const idx = portfolioItems.findIndex(p => p.slug === slug);
   const p = portfolioItems[idx];
-  const prev = portfolioItems[(idx - 1 + portfolioItems.length) % portfolioItems.length];
-  const next = portfolioItems[(idx + 1) % portfolioItems.length];
+  const prev = idx > 0 ? portfolioItems[idx - 1] : null;
+  const next = idx < portfolioItems.length - 1 ? portfolioItems[idx + 1] : null;
   const career = careerPages[p.career];
   return (
     <div>
@@ -78,9 +78,9 @@ export const ProjectPage = ({ slug }) => {
           )}
 
           <nav className="pp-pager" aria-label="More projects">
-            <a href={projectHref(prev)}><span className="label">← Previous</span><span>{prev.title}</span></a>
+            {prev ? <a href={projectHref(prev)}><span className="label">← Previous</span><span>{prev.title}</span></a> : <span />}
             <a href="projects/" className="pp-pager-all">All projects</a>
-            <a href={projectHref(next)} className="pp-next"><span className="label">Next →</span><span>{next.title}</span></a>
+            {next ? <a href={projectHref(next)} className="pp-next"><span className="label">Next →</span><span>{next.title}</span></a> : <span />}
           </nav>
         </div>
         <ContactBand />
