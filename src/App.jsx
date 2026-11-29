@@ -107,6 +107,7 @@ const careerPages = {
   }
 };
 
+const thumbOf = f => 'thumbs/' + f.replace(/\.[^.]+$/, '.jpg');
 const aboutCategories = {
   Hiking:   { photos: ['Hiking_1.JPG','Hiking_2.JPG','Hiking_3.JPG','Hiking_4.JPG','Hiking_5.jpeg'], desc: 'Exploring trails across California and beyond.' },
   Skiing:   { photos: ['Skiing_1.jpg','Skiing_2.JPG','Skiing_3.jpg','Skiing_4.JPG'], desc: 'Chasing powder from Tahoe to the Alps.' },
@@ -332,7 +333,7 @@ const GalleryNav = ({ i, n, go }) => n > 1 && (
 );
 
 // Full-screen viewer. onClose receives the photo index it was closed on.
-const Lightbox = ({ images, start = 0, onClose }) => {
+const Lightbox = ({ images, start = 0, onClose, title, caption, thumbs }) => {
   const ref = useRef(null);
   const [i, setI] = useState(Math.max(0, start));
   const idx = useRef(i); idx.current = i;
@@ -345,13 +346,31 @@ const Lightbox = ({ images, start = 0, onClose }) => {
     if (n < 2) return;
     [1, -1].forEach(d => { const im = new Image(); im.src = images[(i + d + n) % n]; });
   }, [i]);
+  useEffect(() => {
+    const t = ref.current && ref.current.querySelector('.lb-thumb.on');
+    if (t) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, [i]);
   const swipe = useSwipe(n > 1 ? go : () => {});
   return (
-    <div ref={ref} tabIndex={-1} className="modal-overlay lb" role="dialog" aria-modal="true" aria-label="Image viewer"
+    <div ref={ref} tabIndex={-1} className={'modal-overlay lb' + (thumbs ? ' lb-rich' : '')} role="dialog" aria-modal="true" aria-label={title ? `${title} photos` : 'Image viewer'}
          style={{ zIndex: 1300 }} onClick={close} {...swipe}>
-      <img key={images[i]} className="lb-img" src={images[i]} alt="" onClick={e => e.stopPropagation()} />
+      {title && (
+        <div className="lb-head" onClick={e => e.stopPropagation()}>
+          <b>{title}</b>{caption && <span>{caption}</span>}
+        </div>
+      )}
+      <img key={images[i]} className="lb-img" src={images[i]} alt={title ? `${title}, photo ${i + 1} of ${n}` : ''} onClick={e => e.stopPropagation()} />
       <button className="lb-close" onClick={close} aria-label="Close image">×</button>
       <GalleryNav i={i} n={n} go={go} />
+      {thumbs && n > 1 && (
+        <div className="lb-thumbs" onClick={e => e.stopPropagation()} role="group" aria-label="Choose a photo">
+          {thumbs.map((t, k) => (
+            <button key={t} className={'lb-thumb' + (k === i ? ' on' : '')} onClick={() => setI(k)} aria-label={`Photo ${k + 1}`} aria-current={k === i}>
+              <img src={t} alt="" loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
@@ -690,13 +709,13 @@ const MultiplyLabsSection = () => {
 // part with a balloon number, a leader line to the main assembly, and a spec
 // callout. Scrolling the section into view pulls the assembly apart.
 const PARTS = [
-  { key: 'Hiking', pn: 'WN-101', name: 'Trail module', pos: 'xp-tl', cover: 'Hiking_1.JPG',
+  { key: 'Hiking', pn: 'WN-101', name: 'Trail module', pos: 'xp-tl', cover: 'Hiking_1.JPG', coverPos: '50% 40%',
     specs: [['Terrain', 'California & beyond'], ['Drive', '2 legs, 4WD on scrambles'], ['Duty cycle', 'Every free weekend']] },
-  { key: 'Skiing', pn: 'WN-102', name: 'Descent module', pos: 'xp-tr', cover: 'Skiing_1.jpg',
+  { key: 'Skiing', pn: 'WN-102', name: 'Descent module', pos: 'xp-tr', cover: 'Skiing_1.jpg', coverPos: '50% 35%',
     specs: [['Range', 'Tahoe to the Alps'], ['Operating temp', 'Below 0 °C'], ['Known failure mode', 'Occasional yard sale']] },
-  { key: 'Travel', pn: 'WN-103', name: 'Exploration module', pos: 'xp-bl', cover: 'Travel_3.jpg',
+  { key: 'Travel', pn: 'WN-103', name: 'Exploration module', pos: 'xp-bl', cover: 'Travel_3.jpg', coverPos: '50% 20%',
     specs: [['Range', 'Global'], ['Payload', 'Carry-on only'], ['Output', 'Inspiration, everywhere']] },
-  { key: 'Robotics', pn: 'WN-104', name: 'Origin module', pos: 'xp-br', cover: 'Robotics_4.jpg',
+  { key: 'Robotics', pn: 'WN-104', name: 'Origin module', pos: 'xp-br', cover: 'Robotics_4.jpg', coverPos: '50% 30%',
     specs: [['Installed', 'Long before it was a job'], ['Material', 'Aluminum, PLA, persistence'], ['Status', 'Still the obsession']] },
 ];
 
@@ -791,7 +810,7 @@ const AboutSection = () => {
                 <button className="xp-photo" onClick={() => setOpen(p.key)}
                         onFocus={() => setHot(p.key)} onBlur={() => setHot(null)}
                         aria-label={`${p.key}: view ${aboutCategories[p.key].photos.length} photos`}>
-                  <Img src={p.cover} alt="" />
+                  <Img src={p.cover} alt="" style={{ objectPosition: p.coverPos }} />
                   <span className="xp-count">{aboutCategories[p.key].photos.length} photos ↗</span>
                 </button>
                 <span className="xp-balloon" aria-hidden="true">{i + 1}</span>
@@ -812,7 +831,9 @@ const AboutSection = () => {
           </footer>
         </div>
       </div>
-      {active && <Lightbox images={active.photos} start={0} onClose={() => setOpen(null)} />}
+      {active && (() => { const part = PARTS.find(x => x.key === open); return (
+        <Lightbox images={active.photos} start={Math.max(0, active.photos.indexOf(part.cover))}
+                  title={open} caption={active.desc} thumbs={active.photos.map(thumbOf)} onClose={() => setOpen(null)} />); })()}
     </section>
   );
 };
