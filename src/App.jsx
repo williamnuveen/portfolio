@@ -180,22 +180,20 @@ const TIMELINE = [
   { year: '2016', items: [
     { kind: 'Education', title: 'Started B.S. in Mechanical Engineering', sub: 'Miami University · Oxford, OH' } ] },
   { year: '2019', items: [
-    { kind: 'Internship', title: 'Mechanical Engineering Intern', sub: 'Kohler · Summer 2019', page: 'kohler',
-      points: ["Designed Kohler's first back-of-bath spout diverter", 'Prototyped with Carbon 3D printing'] } ] },
+    { kind: 'Internship', title: 'Mechanical Engineering Intern', sub: 'Kohler · Summer 2019', page: 'kohler' } ] },
   { year: '2020', items: [
     { kind: 'Education', title: 'Graduated, B.S. Mechanical Engineering', sub: 'Miami University' },
-    { kind: 'New role', title: 'Jr. Mechanical Engineer', sub: 'Neato Robotics · Aug. 2020', page: 'neato',
-      points: ['Mopping robot, D8–D10 and Vorwerk VR7 design work', 'Drivetrain redesign: 30% quieter, more efficient', 'Led the emerging technologies R&D program'] } ] },
+    { kind: 'New role', title: 'Jr. Mechanical Engineer', sub: 'Neato Robotics · Aug. 2020', page: 'neato' } ] },
   { year: '2022', items: [
-    { kind: 'New role', title: 'Mechanical Engineer II', sub: 'Ocado Technology · Sept. 2022', page: 'ocado',
-      points: ["Ocado's first AI/ML depalletizing & palletizing robot", 'Pick-and-place accuracy 75% → 98%', '80 lb-payload end-effector'] } ] },
+    { kind: 'Design project', title: 'Nexaro NR1500 robot vacuum', sub: 'Neato Robotics · drivetrain, chassis & dustbin', project: 'nexaro-nr1500' },
+    { kind: 'New role', title: 'Mechanical Engineer II', sub: 'Ocado Technology · Sept. 2022', page: 'ocado' } ] },
   { year: '2024', items: [
-    { kind: 'Milestone', title: 'Proof-of-concept deployment', sub: 'Ocado fulfillment center · Q4 2024' },
-    { kind: 'New role', title: 'Advanced Robotics Hardware Engineer', sub: 'Multiply Labs · Dec. 2024', page: 'multiply-labs',
-      points: ['Largest customer pilot: 100% batch success', 'Calibration jigs for 4 robotic clusters', 'First customer system, for Legend Biotech'] } ] },
+    { kind: 'Deployment', title: 'Depalletizing robot proof of concept', sub: 'Ocado fulfillment center · Q4 2024', project: 'ocado-depalletizing-robot' },
+    { kind: 'New role', title: 'Advanced Robotics Hardware Engineer', sub: 'Multiply Labs · Dec. 2024', page: 'multiply-labs' } ] },
+  { year: '2025', items: [
+    { kind: 'Deployment', title: 'First customer cell-therapy system', sub: 'Multiply Labs · for Legend Biotech', project: 'multiply-labs-cell-therapy-cluster' } ] },
   { year: '2026', now: true, items: [
-    { kind: 'Promotion', title: 'Senior Robotics Hardware Engineer', sub: 'Multiply Labs · May 2026', page: 'multiply-labs',
-      points: ['Lead designer, Rotea cartridge', 'GMP bag cartridge: Alpha → Gamma', 'Pumping attachment: $100 → $4.00 per use'] } ] },
+    { kind: 'Promotion', title: 'Senior Robotics Hardware Engineer', sub: 'Multiply Labs · May 2026', page: 'multiply-labs' } ] },
 ];
 
 // Contact email is not stored in the code. The build fills it in from the
@@ -599,12 +597,12 @@ const Timeline = ({ onCareer }) => {
                 <div className="tl-year">{year}{now && <span className="tl-now">Now</span>}</div>
                 <ul className="tl-items">
                   {items.map(it => (
-                    <li key={it.title} className={'tl-item k-' + it.kind.toLowerCase().replace(' ', '-')}>
+                    <li key={it.title} className={'tl-item k-' + it.kind.toLowerCase().replace(/ /g, '-')}>
                       <span className="tl-kind">{it.kind}</span>
                       <b>{it.title}</b>
                       {it.sub && <span className="tl-sub">{it.sub}</span>}
-                      {it.points && <ul>{it.points.map(p => <li key={p}>{p}</li>)}</ul>}
                       {it.page && <button className="tl-link" onClick={() => onCareer(it.page)}>Read more →</button>}
+                      {it.project && <a className="tl-link" href={`projects/${it.project}/`}>View project →</a>}
                     </li>
                   ))}
                 </ul>
