@@ -189,18 +189,18 @@ const STATS = [
 // Each entry: what happened (bold), where and when, and a tag for the kind of event.
 const TIMELINE = [
   { year: '2016', items: [
-    { kind: 'Education', title: 'Started B.S. in Mechanical Engineering', sub: 'Miami University · Oxford, OH' } ] },
+    { kind: 'Education', logo: 'logos/miami.png', logoAlt: 'Miami University', title: 'Started B.S. in Mechanical Engineering', sub: 'Miami University · Oxford, OH' } ] },
   { year: '2019', items: [
-    { kind: 'Internship', title: 'Mechanical Engineering Intern', sub: 'Kohler · Summer 2019', page: 'kohler' } ] },
+    { kind: 'Internship', logo: 'logos/kohler.png', logoAlt: 'Kohler', title: 'Mechanical Engineering Intern', sub: 'Kohler · Summer 2019', page: 'kohler' } ] },
   { year: '2020', items: [
-    { kind: 'Education', title: 'Graduated, B.S. Mechanical Engineering', sub: 'Miami University' },
-    { kind: 'New role', title: 'Jr. Mechanical Engineer', sub: 'Neato Robotics · Aug. 2020', page: 'neato' } ] },
+    { kind: 'Education', logo: 'logos/miami.png', logoAlt: 'Miami University', title: 'Graduated, B.S. Mechanical Engineering', sub: 'Miami University' },
+    { kind: 'New role', logo: 'logos/neato.png', logoAlt: 'Neato Robotics', title: 'Jr. Mechanical Engineer', sub: 'Neato Robotics · Aug. 2020', page: 'neato' } ] },
   { year: '2022', items: [
     { kind: 'Design project', title: 'Nexaro NR1500 robot vacuum', sub: 'Neato Robotics · drivetrain, chassis & dustbin', project: 'nexaro-nr1500' },
-    { kind: 'New role', title: 'Mechanical Engineer II', sub: 'Ocado Technology · Sept. 2022', page: 'ocado' } ] },
+    { kind: 'New role', logo: 'logos/ocado.png', logoAlt: 'Ocado Technology', title: 'Mechanical Engineer II', sub: 'Ocado Technology · Sept. 2022', page: 'ocado' } ] },
   { year: '2024', items: [
     { kind: 'Deployment', title: 'Depalletizing robot proof of concept', sub: 'Ocado fulfillment center · Q4 2024', project: 'ocado-depalletizing-robot' },
-    { kind: 'New role', title: 'Advanced Robotics Hardware Engineer', sub: 'Multiply Labs · Dec. 2024', page: 'multiply-labs' } ] },
+    { kind: 'New role', logo: 'logos/multiply-labs.png', logoAlt: 'Multiply Labs', title: 'Advanced Robotics Hardware Engineer', sub: 'Multiply Labs · Dec. 2024', page: 'multiply-labs' } ] },
   { year: '2025', items: [
     { kind: 'Deployment', title: 'First customer cell-therapy system', sub: 'Multiply Labs · for Legend Biotech', project: 'multiply-labs-cell-therapy-cluster' } ] },
   { year: '2026', now: true, items: [
@@ -614,6 +614,7 @@ const Timeline = ({ onCareer }) => {
                 <ul className="tl-items">
                   {items.map(it => (
                     <li key={it.title} className={'tl-item k-' + it.kind.toLowerCase().replace(/ /g, '-')}>
+                      {it.logo && <span className="tl-logo"><img src={it.logo} alt={`${it.logoAlt} logo`} loading="lazy" /></span>}
                       <span className="tl-kind">{it.kind}</span>
                       <b>{it.title}</b>
                       {it.sub && <span className="tl-sub">{it.sub}</span>}
