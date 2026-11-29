@@ -759,20 +759,37 @@ const AboutSection = () => {
     const el = stage.current; if (!el) return;
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame = 0;
+    const rot = { 'xp-tl': -8, 'xp-bl': 6, 'xp-tr': 7, 'xp-br': -5 };
+    const svg = el.querySelector('.xp-lines');
+    let last = -1;
+    // Moves each part directly (compositor-only transform + opacity) instead of
+    // re-styling the whole section through a CSS variable on every frame.
+    const apply = p => {
+      if (Math.abs(p - last) < 0.002) return; last = p;
+      const q = 1 - p;
+      PARTS.forEach(part => {
+        const node = parts.current[part.key]; if (!node) return;
+        const vx = parseFloat(node.style.getPropertyValue('--vx')) || 0;
+        const vy = parseFloat(node.style.getPropertyValue('--vy')) || 0;
+        node.style.transform = `translate3d(${(vx * q * .92).toFixed(1)}px,${(vy * q * .92).toFixed(1)}px,0) scale(${(.55 + .45 * p).toFixed(3)}) rotate(${(q * rot[part.pos]).toFixed(2)}deg)`;
+        node.style.opacity = Math.min(1, .15 + p).toFixed(3);
+      });
+      if (svg) svg.style.opacity = Math.max(0, Math.min(1, (p - .55) * 2.2)).toFixed(3);
+    };
     const update = () => {
       frame = 0;
-      if (still || window.innerWidth <= 900) { el.style.setProperty('--p', 1); return; }
+      if (still || window.innerWidth <= 900) { apply(1); return; }
       const r = el.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -200 || r.top > vh + 200) return;
       const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.6)));
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.style.setProperty('--p', eased.toFixed(3));
+      apply(1 - Math.pow(1 - p, 3));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    el.classList.add('xp-live');
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+    const onResize = () => { last = -1; onScroll(); };
+    window.addEventListener('resize', onResize);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); cancelAnimationFrame(frame); };
   }, []);
 
   const active = open && aboutCategories[open];
@@ -810,7 +827,7 @@ const AboutSection = () => {
                 <button className="xp-photo" onClick={() => setOpen(p.key)}
                         onFocus={() => setHot(p.key)} onBlur={() => setHot(null)}
                         aria-label={`${p.key}: view ${aboutCategories[p.key].photos.length} photos`}>
-                  <Img src={p.cover} alt="" style={{ objectPosition: p.coverPos }} />
+                  <Img src={'covers/' + p.cover.replace(/\.[^.]+$/, '.jpg')} alt="" style={{ objectPosition: p.coverPos }} />
                   <span className="xp-count">{aboutCategories[p.key].photos.length} photos ↗</span>
                 </button>
                 <span className="xp-balloon" aria-hidden="true">{i + 1}</span>
