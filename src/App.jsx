@@ -359,7 +359,7 @@ const Lightbox = ({ images, start = 0, onClose, title, caption, thumbs }) => {
           <b>{title}</b>{caption && <span>{caption}</span>}
         </div>
       )}
-      <img key={images[i]} className="lb-img" src={images[i]} alt={title ? `${title}, photo ${i + 1} of ${n}` : ''} onClick={e => e.stopPropagation()} />
+      <img key={images[i]} className={'lb-img' + (n > 1 ? ' lb-next' : '')} src={images[i]} alt={title ? `${title}, photo ${i + 1} of ${n}` : ''} onClick={e => { e.stopPropagation(); if (n > 1) go(1); }} />
       <button className="lb-close" onClick={close} aria-label="Close image">×</button>
       <GalleryNav i={i} n={n} go={go} />
       {thumbs && n > 1 && (
