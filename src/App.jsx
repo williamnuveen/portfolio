@@ -188,8 +188,6 @@ const STATS = [
 // Career timeline (home page, under the headline stats). Add a new year by adding an entry.
 // Each entry: what happened (bold), where and when, and a tag for the kind of event.
 const TIMELINE = [
-  { year: '2016', items: [
-    { kind: 'Education', logo: 'logos/miami.png', logoAlt: 'Miami University', title: 'Started B.S. in Mechanical Engineering', sub: 'Miami University · Oxford, OH' } ] },
   { year: '2019', items: [
     { kind: 'Internship', logo: 'logos/kohler.png', logoAlt: 'Kohler', title: 'Mechanical Engineering Intern', sub: 'Kohler · Summer 2019', page: 'kohler' } ] },
   { year: '2020', items: [
