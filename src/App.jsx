@@ -44,6 +44,7 @@ const careerPages = {
     location: 'San Francisco, CA',
     tagline: 'Building the AI-driven robotic systems powering next-generation e-commerce fulfillment.',
     heroImage: 'depal.jpg',
+    featuredHighlights: [0, 1, 4],
     highlights: [{"heading": "Highlights", "items": ["Core mechanical designer of Ocado's first AI-driven robotic depalletizing and palletizing system, from design through a proof-of-concept deployment at an Ocado fulfillment center.", "Raised robotic pick-and-place accuracy from 75% to 98% by selecting and integrating depth/RGB cameras, increasing successful picks per hour by ~30%.", "Co-designed an electromechanical end-effector (sensors, actuators, pneumatics) capable of handling cases up to 80 lb across a wider range of grocery items.", "Led hardware design and integration of a traveling trade-show version of Ocado's autonomous case-handling cell, integrated with 6 River Systems' pallet AMR.", "Managed cross-functional installation and integration of the San Francisco proof-of-concept depalletizing test cell, which led to funding approval for the program.", "Ran load calculations and structural FEA to anchor a 1,250 lb robot arm and pedestal to concrete, specifying anchors and adhesives to meet safety requirements."]}],
     sections: [
       {
@@ -124,7 +125,11 @@ const portfolioItems = [
        image:'depal.jpg', title:'Depalletizing & Palletizing Robot', company:'Ocado Technology',
       images:['depal.jpg','depal_2.jpg','depal_3.jpg'],
       shortDescription:'Autonomous robot for the first and last operations in a warehouse: unloading inbound pallets and building outbound ones',
-      longDescription:"Depalletizing and palletizing are the first and last operations in a warehouse: unloading the pallets that arrive and building the pallets that leave. At Ocado Technology, I played a key role in developing Ocado's first AI-driven case-handling robotics system for this work. I led the design and implementation of camera hardware, managed the hardware build at our SF lab, and contributed to designing critical components like the robotic end-effector and arm pedestal. My role involves close collaboration with software, QA, and mechatronics teams. Our first deployment launched in London in Q4 2024." },
+      longDescription:"Depalletizing and palletizing are the first and last operations in a warehouse: unloading the pallets that arrive and building the pallets that leave. At Ocado Technology I was one of four mechanical engineers on the team that developed Ocado's first AI-driven case-handling robot for this work.\n\nI led the camera hardware, from the vision setup for our 2023 leadership demo through a four-month evaluation that chose the system's next depth camera. I also co-designed the 80 lb end-effector, ran the analysis to anchor the arm and pedestal to the floor, and led the hardware bring-up of a new test cell in our San Francisco lab, working closely with the software, QA, and mechatronics teams. After a successful demo, the program was approved to build a cell at an Ocado fulfillment center in London, which launched as a proof of concept in Q4 2024.",
+      videos:[
+        { src:'Ocado_Decant_Picking.mp4', poster:'Ocado_Decant_Picking_poster.jpg', caption:'The robot picking shrink-wrapped and boxed cases from a pallet into totes.' },
+        { src:'Ocado_Camera_Work.mp4', poster:'Ocado_Camera_Work_poster.jpg', caption:'Benchmarking depth cameras for the perception system.' }
+      ] },
     { slug:'depth-camera-system', featured:false, career:'ocado', results:["Robotic pick-and-place accuracy raised from 75% to 98%", "About 30% more successful picks per hour", "Over 300 units per hour for bulky items", "Became camera technology consultant for several Ocado teams"],
        image:'Camera_PC.png', title:'High-Resolution Camera System', company:'Ocado Technology',
       images:['Camera_PC.png','Camera_PC_2.jpg','Camera_PC_3.jpg','Camera_PC_4.png'],
@@ -177,7 +182,7 @@ const SKILL_GROUPS = [
 ];
 const CORE_SKILLS = ['Injection-Molded Part Design', 'DFM&A', 'GD&T', 'Tolerance Analysis', 'Onshape', 'SolidWorks', 'Creo', 'Machining', 'Additive Manufacturing', 'Sheet Metal'];
 const EDU = [
-  ['Education', 'B.S. Mechanical Engineering', 'Miami University · Oxford, OH · 2016–2020'],
+  ['Education', 'B.S. Mechanical Engineering', 'Miami University · Oxford, OH · 2020'],
   ['Certification', 'GD&T Certification', '2-B Quality · ASME Y14.5-2009'],
 ];
 const STATS = [
@@ -188,8 +193,6 @@ const STATS = [
 // Career timeline (home page, under the headline stats). Add a new year by adding an entry.
 // Each entry: what happened (bold), where and when, and a tag for the kind of event.
 const TIMELINE = [
-  { year: '2016', items: [
-    { kind: 'Education', logo: 'logos/miami.png', logoAlt: 'Miami University', title: 'Started B.S. in Mechanical Engineering', sub: 'Miami University · Oxford, OH' } ] },
   { year: '2019', items: [
     { kind: 'Internship', logo: 'logos/kohler.png', logoAlt: 'Kohler', title: 'Mechanical Engineering Intern', sub: 'Kohler · Summer 2019', page: 'kohler' } ] },
   { year: '2020', items: [
@@ -511,7 +514,9 @@ const CareerPage = ({ pageKey, onClose, goHome }) => {
         {data.highlights && (
           <section style={{ marginBottom: 56 }}>
             <h2 className="serif" style={{ fontWeight: 400, fontSize: '1.7rem', color: 'var(--navy)', marginBottom: 20 }}>Highlights</h2>
-            {data.highlights.map(g => (
+            {(data.featuredHighlights
+              ? [{ heading: 'Highlights', items: data.featuredHighlights.map(i => data.highlights[0].items[i]) }]
+              : data.highlights).map(g => (
               <div key={g.heading} style={{ marginBottom: 28 }}>
                 {g.heading !== 'Highlights' && <div className="label">{g.heading}</div>}
                 <ul className="hl">{g.items.map(t => <li key={t}>{t}</li>)}</ul>
