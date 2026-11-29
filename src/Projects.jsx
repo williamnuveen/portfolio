@@ -58,6 +58,18 @@ export const ProjectPage = ({ slug }) => {
             )}
           </div>
 
+          {p.videos && p.videos.length > 0 && (
+            <section className="pp-videos">
+              <h2 className="pp-h2">In action</h2>
+              {p.videos.map(v => (
+                <figure className="sec-video" key={v.src}>
+                  <video controls playsInline preload="metadata" poster={v.poster} src={v.src} />
+                  {v.caption && <figcaption>{v.caption}</figcaption>}
+                </figure>
+              ))}
+            </section>
+          )}
+
           {career && (
             <a className="pp-career" href={'./#career-' + p.career}>
               <span className="label">Experience</span>
