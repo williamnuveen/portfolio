@@ -48,10 +48,17 @@ const careerPages = {
     sections: [
       {
         heading: 'The Work',
-        body: `At Ocado Technology I was part of the team developing Ocado's first AI-driven case-handling robotics system — a depalletizing robot designed to autonomously identify, grasp, and place a wide variety of box sizes and weights on a moving conveyor.\n\nI led the design and integration of the camera hardware stack: selecting, benchmarking, and qualifying the depth/RGB sensors that feed the ML perception pipeline. Getting accurate depth data on reflective shrink-wrap and irregular box surfaces is genuinely hard — I developed a systematic KPI testing framework to evaluate sensors across dozens of real-world SKUs, which ultimately enabled the system to exceed 300 units per hour for bulky items.`
+        body: `At Ocado Technology I was part of the team developing Ocado's first AI-driven case-handling robotics system — a depalletizing robot designed to autonomously identify, grasp, and place a wide variety of box sizes and weights on a moving conveyor.`,
+        video: { src: 'Ocado_Decant_Picking.mp4', poster: 'Ocado_Decant_Picking_poster.jpg', caption: 'The robot picking shrink-wrapped and boxed cases from a pallet into totes.' }
+      },
+      {
+        heading: 'Camera System',
+        body: `I led the design and integration of the camera hardware stack: selecting, benchmarking, and qualifying the depth/RGB sensors that feed the ML perception pipeline. Getting accurate depth data on reflective shrink-wrap and irregular box surfaces is genuinely hard — I developed a systematic KPI testing framework to evaluate sensors across dozens of real-world SKUs, which ultimately enabled the system to exceed 300 units per hour for bulky items.`,
+        video: { src: 'Ocado_Camera_Work.mp4', poster: 'Ocado_Camera_Work_poster.jpg', caption: 'Benchmarking depth cameras for the perception system.' }
       },
       {
         heading: 'Hardware Design',
+        photo: 'depal.jpg',
         body: `Beyond cameras, I contributed to the mechanical design of the robotic end-effector and arm pedestal — structural components that needed to be stiff enough for positioning accuracy while remaining within payload limits. I managed the hardware build at our San Francisco lab and worked closely with software, QA, and mechatronics teams throughout the product development cycle.\n\nThis experience gave me a complete view of what it takes to take a robotic system from concept through lab build to first deployment — our first installation launched in London in Q4 2024.`
       }
     ],
@@ -514,7 +521,12 @@ const CareerPage = ({ pageKey, onClose, goHome }) => {
           <section key={i} style={{ marginBottom: 56 }}>
             <h2 className="serif" style={{ fontWeight: 400, fontSize: '1.7rem', color: 'var(--navy)', marginBottom: 16 }}>{sec.heading}</h2>
             {sec.body.split('\n\n').map((p, j) => <p key={j} className="body" style={{ marginBottom: 16, maxWidth: '70ch' }}>{p}</p>)}
-            {photos[i] && <Photo src={photos[i]} alt={`${data.company}, photo ${i + 1}`} onOpen={setLb} style={{ marginTop: 28, aspectRatio: '16/9' }} />}
+            {sec.video
+              ? <figure className="sec-video">
+                  <video controls playsInline preload="metadata" poster={sec.video.poster} src={sec.video.src} />
+                  {sec.video.caption && <figcaption>{sec.video.caption}</figcaption>}
+                </figure>
+              : (sec.photo || photos[i]) && <Photo src={sec.photo || photos[i]} alt={`${data.company}, photo ${i + 1}`} onOpen={setLb} style={{ marginTop: 28, aspectRatio: '16/9' }} />}
           </section>
         ))}
         {data.pressLinks.length > 0 && (
