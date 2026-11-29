@@ -43,7 +43,7 @@ const careerPages = {
     dates: 'Sept. 2022 – Dec. 2024',
     location: 'San Francisco, CA',
     tagline: 'Building the AI-driven robotic systems powering next-generation e-commerce fulfillment.',
-    heroImage: 'depal.jpg',
+    heroImage: 'Ocado_Robot_Picking.jpg',
     featuredHighlights: [0, 1, 4],
     highlights: [{"heading": "Highlights", "items": ["Core mechanical designer of Ocado's first AI-driven robotic depalletizing and palletizing system, from design through a proof-of-concept deployment at an Ocado fulfillment center.", "Raised robotic pick-and-place accuracy from 75% to 98% by selecting and integrating depth/RGB cameras, increasing successful picks per hour by ~30%.", "Co-designed an electromechanical end-effector (sensors, actuators, pneumatics) capable of handling cases up to 80 lb across a wider range of grocery items.", "Led hardware design and integration of a traveling trade-show version of Ocado's autonomous case-handling cell, integrated with 6 River Systems' pallet AMR.", "Managed cross-functional installation and integration of the San Francisco proof-of-concept depalletizing test cell, which led to funding approval for the program.", "Ran load calculations and structural FEA to anchor a 1,250 lb robot arm and pedestal to concrete, specifying anchors and adhesives to meet safety requirements."]}],
     sections: [
@@ -64,6 +64,7 @@ const careerPages = {
       },
       {
         heading: 'Lab Build',
+        photo: 'Ocado_Robot_Picking.jpg',
         body: `In 2024 I co-led a redesign of our San Francisco lab that fit a new depalletizing test cell alongside the existing robotic cells, comparing layouts on cost, timeline, and electrical changes and matching the arm, pallet, and tote positions of the production cell. I then led the hardware side of bringing that cell up: I broke the work into Jira tickets, coordinated daily testing with the software lead, and handled procurement, rigging and electrical work, anchoring the pedestal and fencing, wiring the safety systems and gripper peripherals, and installing the cameras and dress pack.\n\nTogether this gave me a complete view of taking a robotic system from feasibility study through lab build to its first deployment in Q4 2024.`
       }
     ],
