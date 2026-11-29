@@ -44,6 +44,7 @@ const careerPages = {
     location: 'San Francisco, CA',
     tagline: 'Building the AI-driven robotic systems powering next-generation e-commerce fulfillment.',
     heroImage: 'depal.jpg',
+    featuredHighlights: [0, 1, 4],
     highlights: [{"heading": "Highlights", "items": ["Core mechanical designer of Ocado's first AI-driven robotic depalletizing and palletizing system, from design through a proof-of-concept deployment at an Ocado fulfillment center.", "Raised robotic pick-and-place accuracy from 75% to 98% by selecting and integrating depth/RGB cameras, increasing successful picks per hour by ~30%.", "Co-designed an electromechanical end-effector (sensors, actuators, pneumatics) capable of handling cases up to 80 lb across a wider range of grocery items.", "Led hardware design and integration of a traveling trade-show version of Ocado's autonomous case-handling cell, integrated with 6 River Systems' pallet AMR.", "Managed cross-functional installation and integration of the San Francisco proof-of-concept depalletizing test cell, which led to funding approval for the program.", "Ran load calculations and structural FEA to anchor a 1,250 lb robot arm and pedestal to concrete, specifying anchors and adhesives to meet safety requirements."]}],
     sections: [
       {
@@ -177,7 +178,7 @@ const SKILL_GROUPS = [
 ];
 const CORE_SKILLS = ['Injection-Molded Part Design', 'DFM&A', 'GD&T', 'Tolerance Analysis', 'Onshape', 'SolidWorks', 'Creo', 'Machining', 'Additive Manufacturing', 'Sheet Metal'];
 const EDU = [
-  ['Education', 'B.S. Mechanical Engineering', 'Miami University · Oxford, OH · 2016–2020'],
+  ['Education', 'B.S. Mechanical Engineering', 'Miami University · Oxford, OH · 2020'],
   ['Certification', 'GD&T Certification', '2-B Quality · ASME Y14.5-2009'],
 ];
 const STATS = [
@@ -509,7 +510,9 @@ const CareerPage = ({ pageKey, onClose, goHome }) => {
         {data.highlights && (
           <section style={{ marginBottom: 56 }}>
             <h2 className="serif" style={{ fontWeight: 400, fontSize: '1.7rem', color: 'var(--navy)', marginBottom: 20 }}>Highlights</h2>
-            {data.highlights.map(g => (
+            {(data.featuredHighlights
+              ? [{ heading: 'Highlights', items: data.featuredHighlights.map(i => data.highlights[0].items[i]) }]
+              : data.highlights).map(g => (
               <div key={g.heading} style={{ marginBottom: 28 }}>
                 {g.heading !== 'Highlights' && <div className="label">{g.heading}</div>}
                 <ul className="hl">{g.items.map(t => <li key={t}>{t}</li>)}</ul>
