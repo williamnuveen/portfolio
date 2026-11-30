@@ -432,7 +432,7 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
           </div>
           <a className="nav-link" href={page === 'home' ? '#portfolio' : 'projects/'} aria-current={page === 'projects' ? 'page' : undefined}
              onClick={e => { if (page === 'home') { e.preventDefault(); goTo('portfolio'); } }}>Work</a>
-          <button className="nav-link hide-sm" onClick={() => goTo('about')}>Play</button>
+          <a className="nav-link hide-sm" href="play/" aria-current={page === 'play' ? 'page' : undefined}>Play</a>
           <a className="nav-link hide-sm" href="resume.html" aria-current={page === 'resume' ? 'page' : undefined}>Résumé</a>
           <button className="nav-link nav-cta" onClick={() => goTo('contact')}>Contact</button>
         </div>
@@ -450,7 +450,7 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
             <button key={key} className="mm-item mm-sub" onClick={() => { setMenu(false); onCareer(key); }}>{c.company}</button>
           ))}
           <a className="mm-item" href={page === 'home' ? '#portfolio' : 'projects/'} onClick={e => { if (page === 'home') { e.preventDefault(); go('portfolio'); } }}>Work</a>
-          <button className="mm-item" onClick={() => go('about')}>Play</button>
+          <a className="mm-item" href="play/">Play</a>
           <a className="mm-item" href="resume.html">Résumé</a>
           <button className="mm-item mm-cta" onClick={() => go('contact')}>Contact</button>
         </div>
@@ -639,6 +639,10 @@ const CareerPage = ({ pageKey, onClose, goHome }) => {
           <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,.65)', fontWeight: 300, maxWidth: 600 }}>{data.tagline}</p>
         </div>
       </div>
+      {key === 'multiply-labs' && <>
+        <MultiplyLabsSection />
+        <figure className="ml-band"><img src="Multiply_Labs_Cluster.jpg" alt="William looking into a Multiply Labs robotic cell-therapy manufacturing cluster" loading="lazy" /></figure>
+      </>}
       <div style={{ maxWidth: 860, margin: '0 auto', padding: '48px 24px 80px' }}>
         {data.highlights && (
           <section style={{ marginBottom: 56 }}>
@@ -994,8 +998,6 @@ const App = () => {
         </div>
       </section>
 
-      <ParallaxBand id="hero-photo" src="Multiply_Labs_Cluster.jpg" alt="William looking into a Multiply Labs robotic cell-therapy manufacturing cluster" />
-
       <section className="stats" aria-label="Highlights">
         <div className="wrap stats-grid">
           {STATS.map(([n, t]) => <div key={n}><div className="stat-num">{n}</div><div className="stat-txt">{t}</div></div>)}
@@ -1014,8 +1016,6 @@ const App = () => {
 
       <Timeline onCareer={setCareer} />
 
-      <MultiplyLabsSection />
-
       <section id="portfolio" className="section">
         <div className="wrap">
           <FadeUp><div className="proj-head">
@@ -1028,8 +1028,6 @@ const App = () => {
           <ProjectGrid />
         </div>
       </section>
-
-      <AboutSection />
 
       <section id="contact" style={{ background: 'var(--navy)', padding: '100px 0', textAlign: 'center' }}>
         <div className="wrap">
@@ -1058,5 +1056,21 @@ const App = () => {
   );
 };
 
+// ─── PLAY PAGE ─────────────────────────────────────────────
+const PlayPage = () => {
+  const toHome = id => { window.location.href = './#' + id; };
+  const toCareer = key => { window.location.href = './#career-' + key; };
+  return (
+    <div>
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav onCareer={toCareer} goTo={toHome} homeHref="./" page="play" />
+      <main id="main" className="play-main">
+        <AboutSection />
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
 export default App;
-export { CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };
+export { PlayPage, CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };
