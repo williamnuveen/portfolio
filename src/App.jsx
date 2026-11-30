@@ -81,7 +81,8 @@ const careerPages = {
     sections: [
       {
         heading: 'Commercial Cleaning Robot',
-        body: `At Neato I was a mechanical design engineer on the company's first commercial (non-consumer) robotic vacuum — a product that ultimately shipped as the Nexaro NR1500 under Vorwerk after Neato dissolved. I designed, prototyped, and tested components including the dustbin, filter assemblies, drivetrains, motor mounts, wire routing, and LiDAR covers across the full DVT/EVT cycle.`
+        body: `At Neato I was a mechanical design engineer on the company's first commercial (non-consumer) robotic vacuum — a product that ultimately shipped as the Nexaro NR1500 under Vorwerk after Neato dissolved. I designed, prototyped, and tested components including the dustbin, filter assemblies, drivetrains, motor mounts, wire routing, and LiDAR covers across the full DVT/EVT cycle.`,
+        youtube: { id: 'LWIssz1nc58', title: 'Nexaro NR1500 commercial cleaning robot', poster: 'web/Nexaro_NR1500.jpg' }
       },
       {
         heading: 'Plastic Part Design & Manufacturing',
@@ -616,6 +617,23 @@ const Footer = () => (
   </footer>
 );
 
+// YouTube embed that loads only when clicked (keeps the page fast and avoids
+// Google cookies until the visitor chooses to play).
+const YouTube = ({ id, title, poster }) => {
+  const [on, setOn] = useState(false);
+  return (
+    <figure className="sec-video yt">
+      {on
+        ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={title}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        : <button className="yt-cover" onClick={() => setOn(true)} aria-label={`Play video: ${title}`}>
+            <img src={poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
+            <span className="yt-play" aria-hidden="true"></span>
+          </button>}
+    </figure>
+  );
+};
+
 // ─── CAREER PAGE ───────────────────────────────────────────
 const CareerPage = ({ pageKey, onClose, goHome }) => {
   const [lb, setLb] = useState(null);
@@ -660,7 +678,9 @@ const CareerPage = ({ pageKey, onClose, goHome }) => {
           <section key={i} style={{ marginBottom: 56 }}>
             <h2 className="serif" style={{ fontWeight: 400, fontSize: '1.7rem', color: 'var(--navy)', marginBottom: 16 }}>{sec.heading}</h2>
             {sec.body.split('\n\n').map((p, j) => <p key={j} className="body" style={{ marginBottom: 16, maxWidth: '70ch' }}>{p}</p>)}
-            {sec.video
+            {sec.youtube
+              ? <YouTube id={sec.youtube.id} title={sec.youtube.title} poster={sec.youtube.poster} />
+              : sec.video
               ? <figure className="sec-video">
                   <video controls playsInline preload="metadata" poster={sec.video.poster} src={sec.video.src} />
                   {sec.video.caption && <figcaption>{sec.video.caption}</figcaption>}
