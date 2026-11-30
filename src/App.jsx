@@ -143,7 +143,7 @@ const portfolioItems = [
       shortDescription:'Depth/RGB camera testing for robotic computer vision applications',
       longDescription:"RGB/Depth cameras are crucial for enabling ML models to segment and measure depth of items. I developed a KPI testing process to evaluate and integrate the best depth/RGB camera available. Improved depth accuracy boosted grasping and pick speed, reaching over 300 UPH for bulky items. This led to my role as camera technology consultant for several teams including Ocado's on-grid robotic pick and emerging technology teams." },
     { slug:'kindred-sort-camera-mount', featured:false, career:'ocado', results:["Now integral to the Sort system, which has sorted over 750 million items across retail warehouses"],
-       image:'Kindred_Sort_Camera.jpg', title:'Sort Camera Mount', company:'Kindred AI',
+       image:'Kindred_Sort_Camera.jpg', title:'Kindred Sort Camera Mount', company:'Ocado Technology',
       images:['Kindred_Sort_Camera.jpg','Kindred_Sort_Camera_2.jpg','Kindred_Sort_Camera_3.jpg','Kindred_Sort_Camera_4.jpg'],
       shortDescription:'Sheet metal camera mount for Sort robots — sustaining engineering',
       longDescription:"I designed a robust camera mount for Kindred AI's (now Ocado Technology) Sort robot, engineered to withstand the forces exerted by a robotic arm without compromising the underneath depth camera. Fabricated from durable sheet metal, the mount is securely bolted to the robot's housing. This camera mount is now integral to the Sort system, which has successfully sorted over 750 million items across retail warehouses." },
@@ -194,8 +194,7 @@ const EDU = [
 ];
 const STATS = [
   ['6+ years','Robotics hardware design'],
-  ['3 robots in the field','Cell therapy · Warehouse · Home'],
-  ['$100 → $4','Per-use part cost, redesigned as injection molded'],
+  ['3 robotic systems in the field','Pharmaceutical · Warehouse · Home'],
 ]
 // Career timeline (home page, under the headline stats). Add a new year by adding an entry.
 // Each entry: what happened (bold), where and when, and a tag for the kind of event.
@@ -1001,16 +1000,6 @@ const App = () => {
       <section className="stats" aria-label="Highlights">
         <div className="wrap stats-grid">
           {STATS.map(([n, t]) => <div key={n}><div className="stat-num">{n}</div><div className="stat-txt">{t}</div></div>)}
-        </div>
-        <div className="wrap skills-strip">
-          <div className="ss-row">
-            <span className="ss-label">Core skills</span>
-            <div className="ss-tags">{CORE_SKILLS.map(t => <span key={t} className="cap-tag">{t}</span>)}</div>
-          </div>
-          <div className="ss-row">
-            <span className="ss-label">Education</span>
-            <div className="ss-edu">{EDU.map(([g, title, detail]) => <span key={g}><b>{title}</b> · {detail}</span>)}</div>
-          </div>
         </div>
       </section>
 
