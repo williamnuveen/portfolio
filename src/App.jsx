@@ -193,10 +193,10 @@ const EDU = [
   ['Certification', 'GD&T Certification', '2-B Quality · ASME Y14.5-2009'],
 ];
 const STATS = [
-  ['3 robots in the field','robotic systems I helped design that run in real facilities and homes: Multiply Labs\' cell-therapy clusters, Ocado\'s depalletizing and palletizing robot, and Neato and Vorwerk robot vacuums'],
-  ['First & last mile','Ocado\'s first AI/ML depalletizing and palletizing robot, automating the first and last operations in a warehouse'],
-  ['6+ years','designing consumables and hardware for robotic systems'],
-];
+  ['6+ years','Robotics hardware design'],
+  ['3 robots in the field','Cell therapy · Warehouse · Home'],
+  ['$100 → $4','Per-use part cost, redesigned as injection molded'],
+]
 // Career timeline (home page, under the headline stats). Add a new year by adding an entry.
 // Each entry: what happened (bold), where and when, and a tag for the kind of event.
 const TIMELINE = [
@@ -431,8 +431,8 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
             </div></div>
           </div>
           <a className="nav-link" href={page === 'home' ? '#portfolio' : 'projects/'} aria-current={page === 'projects' ? 'page' : undefined}
-             onClick={e => { if (page === 'home') { e.preventDefault(); goTo('portfolio'); } }}>Projects</a>
-          <button className="nav-link hide-sm" onClick={() => goTo('about')}>Beyond Work</button>
+             onClick={e => { if (page === 'home') { e.preventDefault(); goTo('portfolio'); } }}>Work</a>
+          <a className="nav-link hide-sm" href="play/" aria-current={page === 'play' ? 'page' : undefined}>Play</a>
           <a className="nav-link hide-sm" href="resume.html" aria-current={page === 'resume' ? 'page' : undefined}>Résumé</a>
           <button className="nav-link nav-cta" onClick={() => goTo('contact')}>Contact</button>
         </div>
@@ -449,8 +449,8 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
           {Object.entries(careerPages).map(([key, c]) => (
             <button key={key} className="mm-item mm-sub" onClick={() => { setMenu(false); onCareer(key); }}>{c.company}</button>
           ))}
-          <a className="mm-item" href={page === 'home' ? '#portfolio' : 'projects/'} onClick={e => { if (page === 'home') { e.preventDefault(); go('portfolio'); } }}>Projects</a>
-          <button className="mm-item" onClick={() => go('about')}>Beyond Work</button>
+          <a className="mm-item" href={page === 'home' ? '#portfolio' : 'projects/'} onClick={e => { if (page === 'home') { e.preventDefault(); go('portfolio'); } }}>Work</a>
+          <a className="mm-item" href="play/">Play</a>
           <a className="mm-item" href="resume.html">Résumé</a>
           <button className="mm-item mm-cta" onClick={() => go('contact')}>Contact</button>
         </div>
@@ -472,6 +472,110 @@ const ProjectCard = ({ p }) => (
     </div>
   </a>
 );
+
+// ── Hero: a set of engineering drawing sheets you can flip through ──
+const SHEETS = [
+  { img: 'web/Multiply_Labs_Rotea.jpg', title: 'Rotea cartridge interface', co: 'Multiply Labs', dwg: 'WN-101', slug: 'multiply-labs-consumables', pos: '50% 50%' },
+  { img: 'web/Multiply_Labs_Cluster_Exterior.jpg', title: 'Cell-therapy cluster', co: 'Multiply Labs', dwg: 'WN-102', slug: 'multiply-labs-cell-therapy-cluster', pos: '50% 50%' },
+  { img: 'web/Ocado_Robot_Picking.jpg', title: 'Depalletizing robot', co: 'Ocado Technology', dwg: 'WN-103', slug: 'ocado-depalletizing-robot', pos: '50% 40%' },
+  { img: 'web/Mopping_Robot.jpg', title: 'Mopping robot', co: 'Neato Robotics', dwg: 'WN-104', slug: 'neato-mopping-robot', pos: '50% 55%' },
+  { img: 'web/Nexaro_NR1500.jpg', title: 'Nexaro NR1500', co: 'Neato Robotics', dwg: 'WN-105', slug: 'nexaro-nr1500', pos: '50% 50%' },
+];
+
+const HeroSheets = () => {
+  const n = SHEETS.length;
+  const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const go = (d, user = true) => { if (user) setAuto(false); setI(x => (x + d + n) % n); };
+  useEffect(() => {
+    if (!auto || paused) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setTimeout(() => go(1, false), 4200);
+    return () => clearTimeout(t);
+  }, [i, auto, paused]);
+  const onMove = e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setTilt({ x: ((e.clientY - r.top) / r.height - .5) * -7, y: ((e.clientX - r.left) / r.width - .5) * 9 });
+  };
+  const swipe = useSwipe(d => go(d));
+  const cur = SHEETS[i];
+  return (
+    <div className="hs" onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setTilt({ x: 0, y: 0 }); }}>
+      <div className="hs-name" aria-hidden="true">William Nuveen</div>
+      <button className="hs-arrow hs-prev" onClick={() => go(-1)} aria-label="Previous drawing">‹</button>
+      <div className="hs-stage" onPointerMove={onMove} {...swipe}
+           style={{ transform: `rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg)` }}>
+        {SHEETS.map((s, k) => {
+          const off = (k - i + n) % n;
+          const cls = off === 0 ? 'top' : off === n - 1 ? 'out' : off <= 2 ? 'under u' + off : 'hidden';
+          return (
+            <button key={s.img} className={'hs-sheet ' + cls} onClick={() => off === 0 && go(1)}
+                    tabIndex={off === 0 ? 0 : -1} aria-hidden={off !== 0}
+                    aria-label={off === 0 ? `${s.title}, ${s.co}. Show next drawing` : undefined}>
+              <span className="hs-frame">
+                <img src={s.img} alt="" style={{ objectPosition: s.pos }} loading={k < 2 ? 'eager' : 'lazy'} />
+                <span className="hs-zone hs-z1">A</span><span className="hs-zone hs-z2">B</span>
+                <span className="hs-zone hs-z3">1</span><span className="hs-zone hs-z4">2</span>
+              </span>
+              <span className="hs-tb">
+                <span className="hs-cell hs-title"><i>Title</i>{s.title}</span>
+                <span className="hs-cell"><i>Dwg no.</i>{s.dwg}</span>
+                <span className="hs-cell"><i>Scale</i>1 : 1</span>
+                <span className="hs-cell"><i>Sheet</i>{k + 1} of {n}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <button className="hs-arrow hs-next" onClick={() => go(1)} aria-label="Next drawing">›</button>
+      <div className="hs-caption" aria-live="polite">
+        <span>{cur.title} · {cur.co}</span>
+        <a href={`projects/${cur.slug}/`}>View project →</a>
+      </div>
+      <div className="hs-dots" role="group" aria-label="Choose a drawing">
+        {SHEETS.map((s, k) => <button key={s.dwg} className={k === i ? 'on' : ''} onClick={() => { setAuto(false); setI(k); }} aria-label={`Drawing ${k + 1}: ${s.title}`} aria-current={k === i} />)}
+      </div>
+    </div>
+  );
+};
+
+// ── Selected projects: image-led two-column grid ──
+// Laid out row by row: Multiply Labs, then Ocado, then Neato
+const GRID_SLUGS = ['multiply-labs-consumables', 'multiply-labs-cell-therapy-cluster', 'ocado-depalletizing-robot', 'nexaro-nr1500'];
+const GRID_TAGS = {
+  'multiply-labs-consumables': 'Injection-molded consumables',
+  'multiply-labs-cell-therapy-cluster': 'Customer deployments',
+  'ocado-depalletizing-robot': 'Warehouse robotics',
+  'neato-mopping-robot': 'Consumer robotics',
+  'nexaro-nr1500': 'Consumer robotics',
+  'depth-camera-system': 'Vision hardware',
+  'neato-vorwerk-robot-vacuums': 'Drivetrain & accessories',
+};
+const webImg = f => 'web/' + f.replace(/\.[^.]+$/, '.jpg');
+const ProjectGrid = () => {
+  const items = GRID_SLUGS.map(sl => portfolioItems.find(p => p.slug === sl)).filter(Boolean);
+  const cols = [items.filter((_, k) => k % 2 === 0), items.filter((_, k) => k % 2 === 1)];
+  return (
+    <div className="mgrid">
+      {cols.map((col, c) => (
+        <div className="mgrid-col" key={c}>
+          {col.map(p => (
+            <FadeUp key={p.slug}>
+              <a className="mcard" href={projectHref(p)}>
+                <span className="mcard-img"><img src={webImg(p.image)} alt="" loading="lazy" /></span>
+                <span className="mcard-title">{p.title}</span>
+                <span className="mcard-tag">{p.company} · {GRID_TAGS[p.slug]}</span>
+              </a>
+            </FadeUp>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const Gallery = ({ images, title }) => {
   const [i, setI] = useState(0);
@@ -535,6 +639,10 @@ const CareerPage = ({ pageKey, onClose, goHome }) => {
           <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,.65)', fontWeight: 300, maxWidth: 600 }}>{data.tagline}</p>
         </div>
       </div>
+      {key === 'multiply-labs' && <>
+        <MultiplyLabsSection />
+        <figure className="ml-band"><img src="Multiply_Labs_Cluster.jpg" alt="William looking into a Multiply Labs robotic cell-therapy manufacturing cluster" loading="lazy" /></figure>
+      </>}
       <div style={{ maxWidth: 860, margin: '0 auto', padding: '48px 24px 80px' }}>
         {data.highlights && (
           <section style={{ marginBottom: 56 }}>
@@ -801,7 +909,7 @@ const AboutSection = () => {
           <header className="xp-header">
             <div>
               <div className="label on-dark">Life outside the lab</div>
-              <h2 id="about-title" className="xp-title">Beyond work</h2>
+              <h2 id="about-title" className="xp-title">Play</h2>
               <p className="xp-lede">An exploded view of what keeps me going outside the office. Select a part to see the photos.</p>
             </div>
             <div className="xp-sec">SECTION A–A</div>
@@ -841,7 +949,7 @@ const AboutSection = () => {
           </div>
 
           <footer className="xp-titleblock" aria-hidden="true">
-            <div><span>Title</span><b>Beyond work — exploded view</b></div>
+            <div><span>Title</span><b>Play — exploded view</b></div>
             <div><span>Dwg no.</span><b>WN-002</b></div>
             <div><span>Scale</span><b>1 : 1</b></div>
             <div><span>Drawn</span><b>W. Nuveen</b></div>
@@ -875,21 +983,20 @@ const App = () => {
       <Nav onCareer={setCareer} goTo={goTo} />
 
       <main id="main">
-      <section className="hero">
+      <section className="hero hero-sheets">
         <div className="wrap hero-inner">
-          <h1 className="hero-line">
-            Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> in San Francisco, designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
+          <p className="hero-kicker">Robotics hardware engineer / Consumables / San Francisco</p>
+          <HeroSheets />
+          <h1 className="hero-line hero-line-sm">
+            Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
           </h1>
           <nav className="hero-links" aria-label="Quick links">
-            <a href="#portfolio">Projects</a>
+            <a href="#portfolio">Work</a>
             <a href="resume.html">Résumé</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
-        <a href="#hero-photo" className="hero-cue" aria-label="Scroll down"><span></span></a>
       </section>
-
-      <ParallaxBand id="hero-photo" src="Multiply_Labs_Cluster.jpg" alt="William looking into a Multiply Labs robotic cell-therapy manufacturing cluster" />
 
       <section className="stats" aria-label="Highlights">
         <div className="wrap stats-grid">
@@ -909,24 +1016,18 @@ const App = () => {
 
       <Timeline onCareer={setCareer} />
 
-      <MultiplyLabsSection />
-
       <section id="portfolio" className="section">
         <div className="wrap">
           <FadeUp><div className="proj-head">
             <div>
               <div className="label">Mechanical design</div>
-              <h2 className="h2" style={{ fontSize: 'clamp(2.5rem,5vw,3.8rem)' }}>Selected projects</h2>
+              <h2 className="h2" style={{ fontSize: 'clamp(2.5rem,5vw,3.8rem)' }}>Work</h2>
             </div>
             <a className="proj-all" href="projects/">All {portfolioItems.length} projects →</a>
           </div></FadeUp>
-          <div className="cards cards-featured">
-            {portfolioItems.filter(p => p.featured).map((p, i) => <FadeUp key={p.slug} delay={i * 50}><ProjectCard p={p} /></FadeUp>)}
-          </div>
+          <ProjectGrid />
         </div>
       </section>
-
-      <AboutSection />
 
       <section id="contact" style={{ background: 'var(--navy)', padding: '100px 0', textAlign: 'center' }}>
         <div className="wrap">
@@ -955,5 +1056,21 @@ const App = () => {
   );
 };
 
+// ─── PLAY PAGE ─────────────────────────────────────────────
+const PlayPage = () => {
+  const toHome = id => { window.location.href = './#' + id; };
+  const toCareer = key => { window.location.href = './#career-' + key; };
+  return (
+    <div>
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav onCareer={toCareer} goTo={toHome} homeHref="./" page="play" />
+      <main id="main" className="play-main">
+        <AboutSection />
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
 export default App;
-export { CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };
+export { PlayPage, CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };
