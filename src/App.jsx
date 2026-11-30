@@ -473,6 +473,108 @@ const ProjectCard = ({ p }) => (
   </a>
 );
 
+// ── Hero: a set of engineering drawing sheets you can flip through ──
+const SHEETS = [
+  { img: 'web/Multiply_Labs_Rotea.jpg', title: 'Rotea cartridge interface', co: 'Multiply Labs', dwg: 'WN-101', slug: 'multiply-labs-consumables', pos: '50% 50%' },
+  { img: 'web/Ocado_Robot_Picking.jpg', title: 'Depalletizing robot', co: 'Ocado Technology', dwg: 'WN-102', slug: 'ocado-depalletizing-robot', pos: '50% 40%' },
+  { img: 'web/Multiply_Labs_Cluster_Exterior.jpg', title: 'Cell-therapy cluster', co: 'Multiply Labs', dwg: 'WN-103', slug: 'multiply-labs-cell-therapy-cluster', pos: '50% 50%' },
+  { img: 'web/Mopping_Robot.jpg', title: 'Mopping robot', co: 'Neato Robotics', dwg: 'WN-104', slug: 'neato-mopping-robot', pos: '50% 55%' },
+  { img: 'web/Nexaro_NR1500.jpg', title: 'Nexaro NR1500', co: 'Neato Robotics', dwg: 'WN-105', slug: 'nexaro-nr1500', pos: '50% 50%' },
+];
+
+const HeroSheets = () => {
+  const n = SHEETS.length;
+  const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const go = (d, user = true) => { if (user) setAuto(false); setI(x => (x + d + n) % n); };
+  useEffect(() => {
+    if (!auto || paused) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setTimeout(() => go(1, false), 4200);
+    return () => clearTimeout(t);
+  }, [i, auto, paused]);
+  const onMove = e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setTilt({ x: ((e.clientY - r.top) / r.height - .5) * -7, y: ((e.clientX - r.left) / r.width - .5) * 9 });
+  };
+  const swipe = useSwipe(d => go(d));
+  const cur = SHEETS[i];
+  return (
+    <div className="hs" onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setTilt({ x: 0, y: 0 }); }}>
+      <div className="hs-name" aria-hidden="true">William Nuveen</div>
+      <button className="hs-arrow hs-prev" onClick={() => go(-1)} aria-label="Previous drawing">‹</button>
+      <div className="hs-stage" onPointerMove={onMove} {...swipe}
+           style={{ transform: `rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg)` }}>
+        {SHEETS.map((s, k) => {
+          const off = (k - i + n) % n;
+          const cls = off === 0 ? 'top' : off === n - 1 ? 'out' : off <= 2 ? 'under u' + off : 'hidden';
+          return (
+            <button key={s.img} className={'hs-sheet ' + cls} onClick={() => off === 0 && go(1)}
+                    tabIndex={off === 0 ? 0 : -1} aria-hidden={off !== 0}
+                    aria-label={off === 0 ? `${s.title}, ${s.co}. Show next drawing` : undefined}>
+              <span className="hs-frame">
+                <img src={s.img} alt="" style={{ objectPosition: s.pos }} loading={k < 2 ? 'eager' : 'lazy'} />
+                <span className="hs-zone hs-z1">A</span><span className="hs-zone hs-z2">B</span>
+                <span className="hs-zone hs-z3">1</span><span className="hs-zone hs-z4">2</span>
+              </span>
+              <span className="hs-tb">
+                <span className="hs-cell hs-title"><i>Title</i>{s.title}</span>
+                <span className="hs-cell"><i>Dwg no.</i>{s.dwg}</span>
+                <span className="hs-cell"><i>Scale</i>1 : 1</span>
+                <span className="hs-cell"><i>Sheet</i>{k + 1} of {n}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <button className="hs-arrow hs-next" onClick={() => go(1)} aria-label="Next drawing">›</button>
+      <div className="hs-caption" aria-live="polite">
+        <span>{cur.title} · {cur.co}</span>
+        <a href={`projects/${cur.slug}/`}>View project →</a>
+      </div>
+      <div className="hs-dots" role="group" aria-label="Choose a drawing">
+        {SHEETS.map((s, k) => <button key={s.dwg} className={k === i ? 'on' : ''} onClick={() => { setAuto(false); setI(k); }} aria-label={`Drawing ${k + 1}: ${s.title}`} aria-current={k === i} />)}
+      </div>
+    </div>
+  );
+};
+
+// ── Selected projects: image-led two-column grid ──
+const GRID_SLUGS = ['multiply-labs-consumables', 'ocado-depalletizing-robot', 'multiply-labs-cell-therapy-cluster', 'neato-mopping-robot', 'depth-camera-system', 'neato-vorwerk-robot-vacuums'];
+const GRID_TAGS = {
+  'multiply-labs-consumables': 'Injection-molded consumables',
+  'multiply-labs-cell-therapy-cluster': 'Customer deployments',
+  'ocado-depalletizing-robot': 'Warehouse robotics',
+  'neato-mopping-robot': 'Consumer robotics',
+  'depth-camera-system': 'Vision hardware',
+  'neato-vorwerk-robot-vacuums': 'Drivetrain & accessories',
+};
+const webImg = f => 'web/' + f.replace(/\.[^.]+$/, '.jpg');
+const ProjectGrid = () => {
+  const items = GRID_SLUGS.map(sl => portfolioItems.find(p => p.slug === sl)).filter(Boolean);
+  const cols = [items.filter((_, k) => k % 2 === 0), items.filter((_, k) => k % 2 === 1)];
+  return (
+    <div className="mgrid">
+      {cols.map((col, c) => (
+        <div className="mgrid-col" key={c}>
+          {col.map(p => (
+            <FadeUp key={p.slug}>
+              <a className="mcard" href={projectHref(p)}>
+                <span className="mcard-img"><img src={webImg(p.image)} alt="" loading="lazy" /></span>
+                <span className="mcard-title">{p.title}</span>
+                <span className="mcard-tag">{p.company} · {GRID_TAGS[p.slug]}</span>
+              </a>
+            </FadeUp>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const Gallery = ({ images, title }) => {
   const [i, setI] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -875,10 +977,12 @@ const App = () => {
       <Nav onCareer={setCareer} goTo={goTo} />
 
       <main id="main">
-      <section className="hero">
+      <section className="hero hero-sheets">
         <div className="wrap hero-inner">
-          <h1 className="hero-line">
-            Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> in San Francisco, designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
+          <p className="hero-kicker">Robotics hardware engineer / Consumables / San Francisco</p>
+          <HeroSheets />
+          <h1 className="hero-line hero-line-sm">
+            Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
           </h1>
           <nav className="hero-links" aria-label="Quick links">
             <a href="#portfolio">Projects</a>
@@ -886,7 +990,6 @@ const App = () => {
             <a href="#contact">Contact</a>
           </nav>
         </div>
-        <a href="#hero-photo" className="hero-cue" aria-label="Scroll down"><span></span></a>
       </section>
 
       <ParallaxBand id="hero-photo" src="Multiply_Labs_Cluster.jpg" alt="William looking into a Multiply Labs robotic cell-therapy manufacturing cluster" />
@@ -920,9 +1023,7 @@ const App = () => {
             </div>
             <a className="proj-all" href="projects/">All {portfolioItems.length} projects →</a>
           </div></FadeUp>
-          <div className="cards cards-featured">
-            {portfolioItems.filter(p => p.featured).map((p, i) => <FadeUp key={p.slug} delay={i * 50}><ProjectCard p={p} /></FadeUp>)}
-          </div>
+          <ProjectGrid />
         </div>
       </section>
 
