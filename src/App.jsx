@@ -195,7 +195,7 @@ const EDU = [
 const STATS = [
   ['6+ years','Robotics hardware design'],
   ['3 robots in the field','Cell therapy · Warehouse · Home'],
-  ['$100 → $4','Per-use part cost, redesigned as injection molded'],
+  ['10,000+ parts','Injection molded, from design to production'],
 ]
 // Career timeline (home page, under the headline stats). Add a new year by adding an entry.
 // Each entry: what happened (bold), where and when, and a tag for the kind of event.
