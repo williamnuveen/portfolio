@@ -544,12 +544,13 @@ const HeroSheets = () => {
 
 // ── Selected projects: image-led two-column grid ──
 // Laid out row by row: Multiply Labs, then Ocado, then Neato
-const GRID_SLUGS = ['multiply-labs-consumables', 'multiply-labs-cell-therapy-cluster', 'ocado-depalletizing-robot', 'depth-camera-system', 'neato-mopping-robot', 'neato-vorwerk-robot-vacuums'];
+const GRID_SLUGS = ['multiply-labs-consumables', 'multiply-labs-cell-therapy-cluster', 'ocado-depalletizing-robot', 'nexaro-nr1500'];
 const GRID_TAGS = {
   'multiply-labs-consumables': 'Injection-molded consumables',
   'multiply-labs-cell-therapy-cluster': 'Customer deployments',
   'ocado-depalletizing-robot': 'Warehouse robotics',
   'neato-mopping-robot': 'Consumer robotics',
+  'nexaro-nr1500': 'Consumer robotics',
   'depth-camera-system': 'Vision hardware',
   'neato-vorwerk-robot-vacuums': 'Drivetrain & accessories',
 };
