@@ -193,10 +193,10 @@ const EDU = [
   ['Certification', 'GD&T Certification', '2-B Quality · ASME Y14.5-2009'],
 ];
 const STATS = [
-  ['3 robots in the field','robotic systems I helped design that run in real facilities and homes: Multiply Labs\' cell-therapy clusters, Ocado\'s depalletizing and palletizing robot, and Neato and Vorwerk robot vacuums'],
-  ['First & last mile','Ocado\'s first AI/ML depalletizing and palletizing robot, automating the first and last operations in a warehouse'],
-  ['6+ years','designing consumables and hardware for robotic systems'],
-];
+  ['6+ years','Robotics hardware design'],
+  ['3 robots in the field','Cell therapy · Warehouse · Home'],
+  ['$100 → $4','Per-use part cost, redesigned as injection molded'],
+]
 // Career timeline (home page, under the headline stats). Add a new year by adding an entry.
 // Each entry: what happened (bold), where and when, and a tag for the kind of event.
 const TIMELINE = [
