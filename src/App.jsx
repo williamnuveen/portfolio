@@ -1002,16 +1002,6 @@ const App = () => {
         <div className="wrap stats-grid">
           {STATS.map(([n, t]) => <div key={n}><div className="stat-num">{n}</div><div className="stat-txt">{t}</div></div>)}
         </div>
-        <div className="wrap skills-strip">
-          <div className="ss-row">
-            <span className="ss-label">Core skills</span>
-            <div className="ss-tags">{CORE_SKILLS.map(t => <span key={t} className="cap-tag">{t}</span>)}</div>
-          </div>
-          <div className="ss-row">
-            <span className="ss-label">Education</span>
-            <div className="ss-edu">{EDU.map(([g, title, detail]) => <span key={g}><b>{title}</b> · {detail}</span>)}</div>
-          </div>
-        </div>
       </section>
 
       <Timeline onCareer={setCareer} />
