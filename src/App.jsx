@@ -81,7 +81,7 @@ const careerPages = {
     sections: [
       {
         heading: 'Commercial Cleaning Robot',
-        body: `At Neato I was a mechanical design engineer on the company's first commercial (non-consumer) robotic vacuum — a product that ultimately shipped as the Nexaro NR1500 under Vorwerk after Neato dissolved. I designed, prototyped, and tested components including the dustbin, filter assemblies, drivetrains, motor mounts, wire routing, and LiDAR covers across the full DVT/EVT cycle.`,
+        body: `At Neato I was a mechanical design engineer on the company's first commercial (non-consumer) robotic vacuum — a product that ultimately shipped as the Nexaro NR1500 under Vorwerk after Neato dissolved. I designed, prototyped, and tested components including the dustbin, filter assemblies, drivetrains, motor mounts, wire routing, and LiDAR covers through prototyping and EVT testing.`,
         youtube: { id: 'LWIssz1nc58', title: 'Nexaro NR1500 commercial cleaning robot', poster: 'web/Nexaro_NR1500.jpg' }
       },
       {
