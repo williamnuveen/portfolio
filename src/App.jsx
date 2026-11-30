@@ -431,8 +431,8 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
             </div></div>
           </div>
           <a className="nav-link" href={page === 'home' ? '#portfolio' : 'projects/'} aria-current={page === 'projects' ? 'page' : undefined}
-             onClick={e => { if (page === 'home') { e.preventDefault(); goTo('portfolio'); } }}>Projects</a>
-          <button className="nav-link hide-sm" onClick={() => goTo('about')}>Beyond Work</button>
+             onClick={e => { if (page === 'home') { e.preventDefault(); goTo('portfolio'); } }}>Work</a>
+          <button className="nav-link hide-sm" onClick={() => goTo('about')}>Play</button>
           <a className="nav-link hide-sm" href="resume.html" aria-current={page === 'resume' ? 'page' : undefined}>Résumé</a>
           <button className="nav-link nav-cta" onClick={() => goTo('contact')}>Contact</button>
         </div>
@@ -449,8 +449,8 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
           {Object.entries(careerPages).map(([key, c]) => (
             <button key={key} className="mm-item mm-sub" onClick={() => { setMenu(false); onCareer(key); }}>{c.company}</button>
           ))}
-          <a className="mm-item" href={page === 'home' ? '#portfolio' : 'projects/'} onClick={e => { if (page === 'home') { e.preventDefault(); go('portfolio'); } }}>Projects</a>
-          <button className="mm-item" onClick={() => go('about')}>Beyond Work</button>
+          <a className="mm-item" href={page === 'home' ? '#portfolio' : 'projects/'} onClick={e => { if (page === 'home') { e.preventDefault(); go('portfolio'); } }}>Work</a>
+          <button className="mm-item" onClick={() => go('about')}>Play</button>
           <a className="mm-item" href="resume.html">Résumé</a>
           <button className="mm-item mm-cta" onClick={() => go('contact')}>Contact</button>
         </div>
@@ -904,7 +904,7 @@ const AboutSection = () => {
           <header className="xp-header">
             <div>
               <div className="label on-dark">Life outside the lab</div>
-              <h2 id="about-title" className="xp-title">Beyond work</h2>
+              <h2 id="about-title" className="xp-title">Play</h2>
               <p className="xp-lede">An exploded view of what keeps me going outside the office. Select a part to see the photos.</p>
             </div>
             <div className="xp-sec">SECTION A–A</div>
@@ -944,7 +944,7 @@ const AboutSection = () => {
           </div>
 
           <footer className="xp-titleblock" aria-hidden="true">
-            <div><span>Title</span><b>Beyond work — exploded view</b></div>
+            <div><span>Title</span><b>Play — exploded view</b></div>
             <div><span>Dwg no.</span><b>WN-002</b></div>
             <div><span>Scale</span><b>1 : 1</b></div>
             <div><span>Drawn</span><b>W. Nuveen</b></div>
@@ -986,7 +986,7 @@ const App = () => {
             Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
           </h1>
           <nav className="hero-links" aria-label="Quick links">
-            <a href="#portfolio">Projects</a>
+            <a href="#portfolio">Work</a>
             <a href="resume.html">Résumé</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -1020,7 +1020,7 @@ const App = () => {
           <FadeUp><div className="proj-head">
             <div>
               <div className="label">Mechanical design</div>
-              <h2 className="h2" style={{ fontSize: 'clamp(2.5rem,5vw,3.8rem)' }}>Selected projects</h2>
+              <h2 className="h2" style={{ fontSize: 'clamp(2.5rem,5vw,3.8rem)' }}>Work</h2>
             </div>
             <a className="proj-all" href="projects/">All {portfolioItems.length} projects →</a>
           </div></FadeUp>
