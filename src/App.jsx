@@ -531,9 +531,8 @@ const HeroSheets = () => {
         })}
       </div>
       <button className="hs-arrow hs-next" onClick={() => go(1)} aria-label="Next drawing">›</button>
-      <div className="hs-caption" aria-live="polite">
-        <span>{cur.title} · {cur.co}</span>
-        <a href={`projects/${cur.slug}/`}>View project →</a>
+      <div className="hs-caption">
+        <a href={`projects/${cur.slug}/`} aria-label={`View project: ${cur.title}, ${cur.co}`}>View project →</a>
       </div>
       <div className="hs-dots" role="group" aria-label="Choose a drawing">
         {SHEETS.map((s, k) => <button key={s.dwg} className={k === i ? 'on' : ''} onClick={() => { setAuto(false); setI(k); }} aria-label={`Drawing ${k + 1}: ${s.title}`} aria-current={k === i} />)}
@@ -1004,7 +1003,7 @@ const App = () => {
       <main id="main">
       <section className="hero hero-sheets">
         <div className="wrap hero-inner">
-          <p className="hero-kicker">Robotics hardware engineer / Consumables / San Francisco</p>
+          <p className="hero-kicker">Robotics hardware engineer / San Francisco</p>
           <HeroSheets />
           <h1 className="hero-line hero-line-sm">
             Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
