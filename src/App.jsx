@@ -425,8 +425,7 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
               ))}
             </div></div>
           </div>
-          <a className="nav-link" href={page === 'home' ? '#portfolio' : 'projects/'} aria-current={page === 'projects' ? 'page' : undefined}
-             onClick={e => { if (page === 'home') { e.preventDefault(); goTo('portfolio'); } }}>Work</a>
+          <a className="nav-link" href="projects/" aria-current={page === 'projects' ? 'page' : undefined}>Projects</a>
           <a className="nav-link hide-sm" href="play/" aria-current={page === 'play' ? 'page' : undefined}>Play</a>
           <a className="nav-link hide-sm" href="resume.html" aria-current={page === 'resume' ? 'page' : undefined}>Résumé</a>
           <button className="nav-link nav-cta" onClick={() => goTo('contact')}>Contact</button>
@@ -444,7 +443,7 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
           {Object.entries(careerPages).map(([key, c]) => (
             <button key={key} className="mm-item mm-sub" onClick={() => { setMenu(false); onCareer(key); }}>{c.company}</button>
           ))}
-          <a className="mm-item" href={page === 'home' ? '#portfolio' : 'projects/'} onClick={e => { if (page === 'home') { e.preventDefault(); go('portfolio'); } }}>Work</a>
+          <a className="mm-item" href="projects/">Projects</a>
           <a className="mm-item" href="play/">Play</a>
           <a className="mm-item" href="resume.html">Résumé</a>
           <button className="mm-item mm-cta" onClick={() => go('contact')}>Contact</button>
@@ -1007,7 +1006,7 @@ const App = () => {
           </h1>
           </div>
           <nav className="hero-links" aria-label="Quick links">
-            <a href="#portfolio">Work</a>
+            <a href="projects/">Projects</a>
             <a href="resume.html">Résumé</a>
             <a href="#contact">Contact</a>
           </nav>
