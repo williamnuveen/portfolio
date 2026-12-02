@@ -203,16 +203,11 @@ const TIMELINE = [
   { year: '2019', items: [
     { kind: 'Internship', logo: 'logos/kohler.png', logoAlt: 'Kohler', title: 'Mechanical Engineering Intern', sub: 'Kohler · Summer 2019', page: 'kohler' } ] },
   { year: '2020', items: [
-    { kind: 'Education', logo: 'logos/miami.png', logoAlt: 'Miami University', title: 'Graduated, B.S. Mechanical Engineering', sub: 'Miami University' },
     { kind: 'New role', logo: 'logos/neato.png', logoAlt: 'Neato Robotics', title: 'Jr. Mechanical Engineer', sub: 'Neato Robotics · Aug. 2020', page: 'neato' } ] },
   { year: '2022', items: [
-    { kind: 'Design project', title: 'Nexaro NR1500 robot vacuum', sub: 'Neato Robotics · drivetrain, chassis & dustbin', project: 'nexaro-nr1500' },
-    { kind: 'New role', logo: 'logos/ocado.png', logoAlt: 'Ocado Technology', title: 'Mechanical Engineer II', sub: 'Ocado Technology · Sept. 2022', page: 'ocado' } ] },
+    { kind: 'New role', logo: 'logos/ocado.png', logoAlt: 'Ocado Technology', title: 'Mechanical Engineer II', sub: 'Ocado Technology (formerly Kindred AI) · Sept. 2022', page: 'ocado' } ] },
   { year: '2024', items: [
-    { kind: 'Deployment', title: 'Depalletizing robot proof of concept', sub: 'Ocado fulfillment center · Q4 2024', project: 'ocado-depalletizing-robot' },
     { kind: 'New role', logo: 'logos/multiply-labs.png', logoAlt: 'Multiply Labs', title: 'Advanced Robotics Hardware Engineer', sub: 'Multiply Labs · Dec. 2024', page: 'multiply-labs' } ] },
-  { year: '2025', items: [
-    { kind: 'Deployment', title: 'First customer cell-therapy system', sub: 'Multiply Labs · for Legend Biotech', project: 'multiply-labs-cell-therapy-cluster' } ] },
   { year: '2026', now: true, items: [
     { kind: 'Promotion', title: 'Senior Robotics Hardware Engineer', sub: 'Multiply Labs · May 2026', page: 'multiply-labs' } ] },
 ];
@@ -1005,14 +1000,21 @@ const App = () => {
         <div className="wrap hero-inner">
           <p className="hero-kicker">Robotics hardware engineer / San Francisco</p>
           <HeroSheets />
+          <div className="hero-intro">
+          <img className="hero-portrait" src="web/portrait.jpg" alt="William Nuveen" width="72" height="72" />
           <h1 className="hero-line hero-line-sm">
             Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
           </h1>
+          </div>
           <nav className="hero-links" aria-label="Quick links">
             <a href="#portfolio">Work</a>
             <a href="resume.html">Résumé</a>
             <a href="#contact">Contact</a>
           </nav>
+          <div className="hero-logos" aria-label="Companies I've worked at">
+            {[['multiply-labs','Multiply Labs'],['ocado','Ocado Technology'],['neato','Neato Robotics']].map(([f,n]) =>
+              <img key={f} src={`logos/${f}.png`} alt={n} className={'hl-' + f} />)}
+          </div>
         </div>
       </section>
 

@@ -575,6 +575,18 @@ a.pcard{text-decoration:none;color:inherit}
 .hs-dots{margin:20px 0 56px}
 .hero-sheets .hero-links{margin-top:40px}
 @media (max-width:700px){.hero-kicker{letter-spacing:.16em;font-size:.66rem;white-space:nowrap}.hero-sheets{padding:96px 0 72px}.hs-caption{margin-top:26px}.hs-dots{margin:16px 0 40px}.hero-sheets .hero-links{margin-top:30px}}
+
+/* hero: portrait beside intro, logo strip */
+.hero-intro{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px}
+.hero-intro .hero-line-sm{margin:0;text-align:left}
+.hero-portrait{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(200,169,110,.6)}
+.hero-logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 48px;margin-top:52px;padding-top:30px;border-top:1px solid rgba(255,255,255,.08)}
+.hero-logos img{height:26px;width:auto;filter:brightness(0) invert(1);opacity:.6;transition:opacity .2s}
+.hero-logos img:hover{opacity:.95}
+.hero-logos .hl-ocado{height:38px}.hero-logos .hl-neato{height:28px}.hero-logos .hl-multiply-labs{height:32px}
+@media (max-width:700px){.hero-intro{flex-direction:column;gap:14px}.hero-intro .hero-line-sm{text-align:center}.hero-logos{gap:18px 30px;margin-top:40px}.hero-logos img{height:20px}.hero-logos .hl-ocado{height:30px}.hero-logos .hl-multiply-labs{height:26px}}
+.hero-logos .hl-text{font-weight:600;font-size:1.45rem;letter-spacing:.02em;color:#fff;opacity:.6;line-height:1}
+@media (max-width:700px){.hero-logos .hl-text{font-size:1.15rem}}
 </style>
 </head>
 <body data-page="{{PAGE}}" data-slug="{{SLUG}}">
