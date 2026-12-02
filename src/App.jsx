@@ -1014,7 +1014,6 @@ const App = () => {
           <div className="hero-logos" aria-label="Companies I've worked at">
             {[['multiply-labs','Multiply Labs'],['ocado','Ocado Technology'],['neato','Neato Robotics']].map(([f,n]) =>
               <img key={f} src={`logos/${f}.png`} alt={n} className={'hl-' + f} />)}
-            <span className="hl-text">Kindred</span>
           </div>
         </div>
       </section>
