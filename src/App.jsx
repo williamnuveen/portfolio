@@ -954,7 +954,6 @@ const AboutSection = () => {
                 <span className="xp-balloon" aria-hidden="true">{i + 1}</span>
                 <dl className="xp-spec">
                   <div className="xp-spec-head"><dt>{p.pn}</dt><dd>{p.key} · {p.name}</dd></div>
-                  {p.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
                 </dl>
               </div>
             ))}
