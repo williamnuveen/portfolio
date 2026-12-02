@@ -1003,8 +1003,8 @@ const App = () => {
           </h1>
           </div>
           <div className="hero-logos" aria-label="Companies I've worked at">
-            {[['multiply-labs','Multiply Labs'],['ocado','Ocado Technology'],['neato','Neato Robotics']].map(([f,n]) =>
-              <img key={f} src={`logos/${f}.png`} alt={n} className={'hl-' + f} />)}
+            {[['multiply-labs','Multiply Labs','https://www.multiplylabs.com/'],['ocado','Ocado Technology','https://www.ocadogroup.com/about-us/our-technology'],['neato','Neato Robotics','https://techcrunch.com/2023/05/01/neato-robotics-is-being-shut-down-after-18-years/']].map(([f,n,u]) =>
+              <a key={f} href={u} target="_blank" rel="noopener noreferrer" aria-label={n}><img src={`logos/${f}.png`} alt={n} className={'hl-' + f} /></a>)}
           </div>
         </div>
       </section>
