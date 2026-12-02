@@ -472,7 +472,7 @@ const ProjectCard = ({ p }) => (
 const SHEETS = [
   { img: 'web/Multiply_Labs_Rotea.jpg', title: 'Rotea cartridge interface', co: 'Multiply Labs', dwg: 'WN-101', slug: 'multiply-labs-consumables', pos: '50% 50%' },
   { img: 'web/Multiply_Labs_Cluster_Exterior.jpg', title: 'Cell-therapy cluster', co: 'Multiply Labs', dwg: 'WN-102', slug: 'multiply-labs-cell-therapy-cluster', pos: '50% 50%' },
-  { img: 'web/Ocado_Robot_Picking.jpg', title: 'Depalletizing robot', co: 'Ocado Technology', dwg: 'WN-103', slug: 'ocado-depalletizing-robot', pos: '50% 40%' },
+  { img: 'web/Ocado_CFC_Depal.jpg', title: 'Depalletizing robot', co: 'Ocado Technology', dwg: 'WN-103', slug: 'ocado-depalletizing-robot', pos: '50% 50%' },
   { img: 'web/Mopping_Robot.jpg', title: 'Mopping robot', co: 'Neato Robotics', dwg: 'WN-104', slug: 'neato-mopping-robot', pos: '50% 55%' },
   { img: 'web/Nexaro_NR1500.jpg', title: 'Nexaro NR1500', co: 'Neato Robotics', dwg: 'WN-105', slug: 'nexaro-nr1500', pos: '50% 50%' },
 ];
