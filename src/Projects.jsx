@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CONTACT_EMAIL, Nav, careerPages, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref } from './App.jsx';
+import { STATS, CONTACT_EMAIL, Nav, careerPages, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref } from './App.jsx';
 
 // Project pages (projects/<slug>/) and the all-projects page (projects/).
 // These pages sit in sub-folders, so the template adds a <base> tag that makes
@@ -107,6 +107,11 @@ export const ProjectsIndex = () => {
             <p>Consumables, robotics hardware and consumer products, from first prototype to mass production.</p>
           </div>
         </header>
+        <section className="stats" aria-label="Highlights">
+          <div className="wrap stats-grid">
+            {STATS.map(([n, s]) => <div key={n}><div className="stat-num">{n}</div><div className="stat-txt">{s}</div></div>)}
+          </div>
+        </section>
         <section className="section" style={{ paddingTop: 56 }}>
           <div className="wrap">
             <div className="filters" role="group" aria-label="Filter projects by company">

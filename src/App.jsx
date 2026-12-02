@@ -952,9 +952,6 @@ const AboutSection = () => {
                   <span className="xp-count">{aboutCategories[p.key].photos.length} photos ↗</span>
                 </button>
                 <span className="xp-balloon" aria-hidden="true">{i + 1}</span>
-                <dl className="xp-spec">
-                  <div className="xp-spec-head"><dt>{p.pn}</dt><dd>{p.key} · {p.name}</dd></div>
-                </dl>
               </div>
             ))}
           </div>
@@ -1008,12 +1005,6 @@ const App = () => {
             {[['multiply-labs','Multiply Labs'],['ocado','Ocado Technology'],['neato','Neato Robotics']].map(([f,n]) =>
               <img key={f} src={`logos/${f}.png`} alt={n} className={'hl-' + f} />)}
           </div>
-        </div>
-      </section>
-
-      <section className="stats" aria-label="Highlights">
-        <div className="wrap stats-grid">
-          {STATS.map(([n, t]) => <div key={n}><div className="stat-num">{n}</div><div className="stat-txt">{t}</div></div>)}
         </div>
       </section>
 
@@ -1076,4 +1067,4 @@ const PlayPage = () => {
 };
 
 export default App;
-export { PlayPage, CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };
+export { STATS, PlayPage, CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };
