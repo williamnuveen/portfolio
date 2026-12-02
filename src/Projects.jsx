@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { STATS, CONTACT_EMAIL, Nav, careerPages, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref } from './App.jsx';
+import { STATS, YouTube, CONTACT_EMAIL, Nav, careerPages, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref } from './App.jsx';
 
 // Project pages (projects/<slug>/) and the all-projects page (projects/).
 // These pages sit in sub-folders, so the template adds a <base> tag that makes
@@ -61,7 +61,7 @@ export const ProjectPage = ({ slug }) => {
           {p.videos && p.videos.length > 0 && (
             <section className="pp-videos">
               <h2 className="pp-h2">In action</h2>
-              {p.videos.map(v => (
+              {p.videos.map(v => v.youtube ? <YouTube key={v.youtube.id} {...v.youtube} /> : (
                 <figure className="sec-video" key={v.src}>
                   <video controls playsInline preload="metadata" poster={v.poster} src={v.src} />
                   {v.caption && <figcaption>{v.caption}</figcaption>}
