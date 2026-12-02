@@ -1004,11 +1004,6 @@ const App = () => {
             Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
           </h1>
           </div>
-          <nav className="hero-links" aria-label="Quick links">
-            <a href="projects/">Projects</a>
-            <a href="resume.html">Résumé</a>
-            <a href="#contact">Contact</a>
-          </nav>
           <div className="hero-logos" aria-label="Companies I've worked at">
             {[['multiply-labs','Multiply Labs'],['ocado','Ocado Technology'],['neato','Neato Robotics']].map(([f,n]) =>
               <img key={f} src={`logos/${f}.png`} alt={n} className={'hl-' + f} />)}
