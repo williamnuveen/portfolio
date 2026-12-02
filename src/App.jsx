@@ -64,7 +64,7 @@ const careerPages = {
       },
       {
         heading: 'Lab Build',
-        photo: 'Ocado_Robot_Picking.jpg',
+        youtube: { id: 'tp9GIMPB2rA', title: "Ocado CFC fly-through", caption: "The depalletizing robot at work in Ocado's own fly-through of one of its Customer Fulfilment Centres." },
         body: `In 2024 I co-led a redesign of our San Francisco lab that fit a new depalletizing test cell alongside the existing robotic cells, comparing layouts on cost, timeline, and electrical changes and matching the arm, pallet, and tote positions of the production cell. I then led the hardware side of bringing that cell up: I broke the work into Jira tickets, coordinated daily testing with the software lead, and handled procurement, rigging and electrical work, anchoring the pedestal and fencing, wiring the safety systems and gripper peripherals, and installing the cameras and dress pack.\n\nTogether this gave me a complete view of taking a robotic system from feasibility study through lab build to its first deployment in Q4 2024.`
       }
     ],
@@ -135,6 +135,7 @@ const portfolioItems = [
       shortDescription:'Autonomous robot for the first and last operations in a warehouse: unloading inbound pallets and building outbound ones',
       longDescription:"Depalletizing and palletizing are the first and last operations in a warehouse: unloading the pallets that arrive and building the pallets that leave. At Ocado Technology I was one of four mechanical engineers on the team that developed Ocado's first AI-driven case-handling robot for this work.\n\nI led the camera hardware, from the vision setup for our 2023 leadership demo through a four-month evaluation that chose the system's next depth camera. I also co-designed the 80 lb end-effector, ran the analysis to anchor the arm and pedestal to the floor, and led the hardware bring-up of a new test cell in our San Francisco lab, working closely with the software, QA, and mechatronics teams. After a successful demo, the program was approved to build a cell at an Ocado fulfillment center in London, which launched as a proof of concept in Q4 2024.",
       videos:[
+        { youtube: { id: 'tp9GIMPB2rA', title: "Ocado CFC fly-through", caption: "The depalletizing robot at work in Ocado's own fly-through of one of its Customer Fulfilment Centres." } },
         { src:'Ocado_Decant_Picking.mp4', poster:'Ocado_Decant_Picking_poster.jpg', caption:'The robot picking shrink-wrapped and boxed cases from a pallet into totes.' },
         { src:'Ocado_Camera_Work.mp4', poster:'Ocado_Camera_Work_poster.jpg', caption:'Benchmarking depth cameras for the perception system.' }
       ] },
@@ -471,7 +472,7 @@ const ProjectCard = ({ p }) => (
 const SHEETS = [
   { img: 'web/Multiply_Labs_Rotea.jpg', title: 'Rotea cartridge interface', co: 'Multiply Labs', dwg: 'WN-101', slug: 'multiply-labs-consumables', pos: '50% 50%' },
   { img: 'web/Multiply_Labs_Cluster_Exterior.jpg', title: 'Cell-therapy cluster', co: 'Multiply Labs', dwg: 'WN-102', slug: 'multiply-labs-cell-therapy-cluster', pos: '50% 50%' },
-  { img: 'web/Ocado_Robot_Picking.jpg', title: 'Depalletizing robot', co: 'Ocado Technology', dwg: 'WN-103', slug: 'ocado-depalletizing-robot', pos: '50% 40%' },
+  { img: 'web/Ocado_CFC_Depal.jpg', title: 'Depalletizing robot', co: 'Ocado Technology', dwg: 'WN-103', slug: 'ocado-depalletizing-robot', pos: '50% 50%' },
   { img: 'web/Mopping_Robot.jpg', title: 'Mopping robot', co: 'Neato Robotics', dwg: 'WN-104', slug: 'neato-mopping-robot', pos: '50% 55%' },
   { img: 'web/Nexaro_NR1500.jpg', title: 'Nexaro NR1500', co: 'Neato Robotics', dwg: 'WN-105', slug: 'nexaro-nr1500', pos: '50% 50%' },
 ];
@@ -612,17 +613,20 @@ const Footer = () => (
 
 // YouTube embed that loads only when clicked (keeps the page fast and avoids
 // Google cookies until the visitor chooses to play).
-const YouTube = ({ id, title, poster }) => {
+const YouTube = ({ id, title, poster, start, caption }) => {
   const [on, setOn] = useState(false);
   return (
-    <figure className="sec-video yt">
+    <figure className="sec-video">
+      <div className="yt">
       {on
-        ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={title}
+        ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? '&start=' + start : ''}`} title={title}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
         : <button className="yt-cover" onClick={() => setOn(true)} aria-label={`Play video: ${title}`}>
             <img src={poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
             <span className="yt-play" aria-hidden="true"></span>
           </button>}
+      </div>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 };
@@ -672,7 +676,7 @@ const CareerPage = ({ pageKey, onClose, goHome }) => {
             <h2 className="serif" style={{ fontWeight: 400, fontSize: '1.7rem', color: 'var(--navy)', marginBottom: 16 }}>{sec.heading}</h2>
             {sec.body.split('\n\n').map((p, j) => <p key={j} className="body" style={{ marginBottom: 16, maxWidth: '70ch' }}>{p}</p>)}
             {sec.youtube
-              ? <YouTube id={sec.youtube.id} title={sec.youtube.title} poster={sec.youtube.poster} />
+              ? <YouTube {...sec.youtube} />
               : sec.video
               ? <figure className="sec-video">
                   <video controls playsInline preload="metadata" poster={sec.video.poster} src={sec.video.src} />
@@ -1068,4 +1072,4 @@ const PlayPage = () => {
 };
 
 export default App;
-export { STATS, PlayPage, CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };
+export { STATS, PlayPage, YouTube, CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };
