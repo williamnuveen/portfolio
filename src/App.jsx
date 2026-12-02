@@ -1005,14 +1005,21 @@ const App = () => {
         <div className="wrap hero-inner">
           <p className="hero-kicker">Robotics hardware engineer / San Francisco</p>
           <HeroSheets />
+          <div className="hero-intro">
+          <img className="hero-portrait" src="web/portrait.jpg" alt="William Nuveen" width="72" height="72" />
           <h1 className="hero-line hero-line-sm">
             Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
           </h1>
+          </div>
           <nav className="hero-links" aria-label="Quick links">
             <a href="#portfolio">Work</a>
             <a href="resume.html">Résumé</a>
             <a href="#contact">Contact</a>
           </nav>
+          <div className="hero-logos" aria-label="Companies I've worked at">
+            {[['multiply-labs','Multiply Labs'],['ocado','Ocado Technology'],['neato','Neato Robotics'],['kohler','Kohler']].map(([f,n]) =>
+              <img key={f} src={`logos/${f}.png`} alt={n} className={'hl-' + f} />)}
+          </div>
         </div>
       </section>
 
