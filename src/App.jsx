@@ -952,6 +952,7 @@ const AboutSection = () => {
                   <span className="xp-count">{aboutCategories[p.key].photos.length} photos ↗</span>
                 </button>
                 <span className="xp-balloon" aria-hidden="true">{i + 1}</span>
+                <div className="xp-caption">{p.key}</div>
               </div>
             ))}
           </div>
