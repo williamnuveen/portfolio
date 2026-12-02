@@ -425,8 +425,7 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
               ))}
             </div></div>
           </div>
-          <a className="nav-link" href={page === 'home' ? '#portfolio' : 'projects/'} aria-current={page === 'projects' ? 'page' : undefined}
-             onClick={e => { if (page === 'home') { e.preventDefault(); goTo('portfolio'); } }}>Work</a>
+          <a className="nav-link" href="projects/" aria-current={page === 'projects' ? 'page' : undefined}>Projects</a>
           <a className="nav-link hide-sm" href="play/" aria-current={page === 'play' ? 'page' : undefined}>Play</a>
           <a className="nav-link hide-sm" href="resume.html" aria-current={page === 'resume' ? 'page' : undefined}>Résumé</a>
           <button className="nav-link nav-cta" onClick={() => goTo('contact')}>Contact</button>
@@ -444,7 +443,7 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
           {Object.entries(careerPages).map(([key, c]) => (
             <button key={key} className="mm-item mm-sub" onClick={() => { setMenu(false); onCareer(key); }}>{c.company}</button>
           ))}
-          <a className="mm-item" href={page === 'home' ? '#portfolio' : 'projects/'} onClick={e => { if (page === 'home') { e.preventDefault(); go('portfolio'); } }}>Work</a>
+          <a className="mm-item" href="projects/">Projects</a>
           <a className="mm-item" href="play/">Play</a>
           <a className="mm-item" href="resume.html">Résumé</a>
           <button className="mm-item mm-cta" onClick={() => go('contact')}>Contact</button>
@@ -955,7 +954,6 @@ const AboutSection = () => {
                 <span className="xp-balloon" aria-hidden="true">{i + 1}</span>
                 <dl className="xp-spec">
                   <div className="xp-spec-head"><dt>{p.pn}</dt><dd>{p.key} · {p.name}</dd></div>
-                  {p.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
                 </dl>
               </div>
             ))}
@@ -1006,11 +1004,6 @@ const App = () => {
             Hi, I'm William Nuveen — a <em>robotics hardware engineer</em> designing consumables for cell‑therapy robots at <em>Multiply&nbsp;Labs</em>.
           </h1>
           </div>
-          <nav className="hero-links" aria-label="Quick links">
-            <a href="#portfolio">Work</a>
-            <a href="resume.html">Résumé</a>
-            <a href="#contact">Contact</a>
-          </nav>
           <div className="hero-logos" aria-label="Companies I've worked at">
             {[['multiply-labs','Multiply Labs'],['ocado','Ocado Technology'],['neato','Neato Robotics']].map(([f,n]) =>
               <img key={f} src={`logos/${f}.png`} alt={n} className={'hl-' + f} />)}
