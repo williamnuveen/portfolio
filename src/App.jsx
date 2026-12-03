@@ -131,7 +131,8 @@ const portfolioItems = [
       longDescription:"Multiply Labs' robotic clusters manufacture cell therapies end to end inside a closed, sterile environment. Beyond designing consumables, I help bring those clusters up and keep them running for customers.\n\nI built and deployed the company's first customer system, for Legend Biotech, and led its largest customer pilot to date: 6 batches a day, 20 hours a day, for 12 continuous days at a 100% batch success rate. For that pilot I owned the full consumables and hardware stack, from cartridge manufacturing and robot builds to cluster upgrades and testing. I also designed the calibration and leveling jigs used to bring up 4 clusters, and today I support consumables and hardware for deployments at 3 large cell-therapy customers." },
     { slug:'ocado-depalletizing-robot', featured:true, career:'ocado', results:["Core mechanical designer of Ocado's first AI-driven depalletizing and palletizing system, from design through a proof-of-concept deployment at an Ocado fulfillment center", "Pick-and-place accuracy raised from 75% to 98%, about 30% more successful picks per hour", "Co-designed an electromechanical end-effector capable of handling cases up to 80 lb across a wider range of grocery items", "Led hardware design and integration of a traveling trade-show version of the cell, integrated with 6 River Systems' pallet AMR", "San Francisco proof-of-concept test cell that led to funding approval for the program", "Load calculations and structural FEA to anchor a 1,250 lb robot arm and pedestal to concrete"],
        image:'Ocado_Robot_Picking.jpg', title:'Depalletizing & Palletizing Robot', company:'Ocado Technology',
-      images:['Ocado_Robot_Picking.jpg','Ocado_CFC_Depal_1.jpg','Ocado_CFC_Depal_2.jpg'],
+      images:['Ocado_Robot_Picking.jpg','Ocado_SF_Lab_Cell.jpg','Ocado_SF_Lab_Overhead.jpg','Ocado_CFC_Depal_1.jpg','Ocado_CFC_Depal_2.jpg'],
+      captions:['Built in our San Francisco lab: the test cell picking cases into totes','Built in our San Francisco lab: the new test cell and its control cart','Built in our San Francisco lab: the new test cell from above',"Deployed at an Ocado Customer Fulfilment Centre (frame from Ocado's fly-through video)","Deployed at an Ocado Customer Fulfilment Centre (frame from Ocado's fly-through video)"],
       shortDescription:'Autonomous robot for the first and last operations in a warehouse: unloading inbound pallets and building outbound ones',
       longDescription:"Depalletizing and palletizing are the first and last operations in a warehouse: unloading the pallets that arrive and building the pallets that leave. At Ocado Technology I was one of four mechanical engineers on the team that developed Ocado's first AI-driven case-handling robot for this work.\n\nI led the camera hardware, from the vision setup for our 2023 leadership demo through a four-month evaluation that chose the system's next depth camera. I also co-designed the 80 lb end-effector, ran the analysis to anchor the arm and pedestal to the floor, and led the hardware bring-up of a new test cell in our San Francisco lab, working closely with the software, QA, and mechatronics teams. After a successful demo, the program was approved to build a cell at an Ocado fulfillment center in London, which launched as a proof of concept in Q4 2024.",
       videos:[
@@ -571,7 +572,7 @@ const ProjectGrid = () => {
   );
 };
 
-const Gallery = ({ images, title }) => {
+const Gallery = ({ images, title, captions }) => {
   const [i, setI] = useState(0);
   const [zoom, setZoom] = useState(false);
   const n = images.length;
@@ -586,6 +587,7 @@ const Gallery = ({ images, title }) => {
         </button>
         <GalleryNav i={i} n={n} go={go} />
       </div>
+      {captions && captions[i] && <p className="pp-cap">{captions[i]}</p>}
       {n > 1 && (
         <div className="pm-thumbs" role="group" aria-label="Choose a photo">
           {images.map((src, j) => (
