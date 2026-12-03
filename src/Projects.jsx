@@ -43,7 +43,7 @@ export const ProjectPage = ({ slug }) => {
         </header>
 
         <div className="wrap pp-narrow pp-body">
-          <Gallery images={p.images} title={p.title} />
+          <Gallery images={p.images} title={p.title} captions={p.captions} />
 
           <div className="pp-cols">
             <section>
