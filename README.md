@@ -7,7 +7,7 @@ Live site: https://williamnuveen.github.io/portfolio/
 - **Content and layout:** `src/App.jsx` (projects, experience, timeline, stats, skills and so on are near the top)
 - **Résumé page:** `src/Resume.jsx` (summary, education, certifications). Job bullets come from `careerPages` in `src/App.jsx`.
 - **Styles and page `<head>`:** `src/template.html`
-- **Photos and the résumé PDF:** the repo root
+- **Photos and the résumé PDF:** the repo root. Replace `resume.pdf` to update the résumé; its address stays the same.
 
 Push to `main` and GitHub builds and deploys the site automatically (see `.github/workflows/static.yml`). The built files (`index.html`, `resume.html`, `assets/app.js`) are generated during the deploy and are not stored in the repo.
 

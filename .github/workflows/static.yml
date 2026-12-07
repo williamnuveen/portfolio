@@ -43,12 +43,22 @@ jobs:
           npm install --no-audit --no-fund
           node build.mjs
           rm -rf node_modules
+      - name: Collect the public files
+        # Only the built site and its media are published; source code,
+        # build tooling and repo files stay out of the deployed site.
+        run: |
+          mkdir _site
+          tar -cf - \
+            --exclude='./.git*' --exclude='./_site' --exclude='./src' \
+            --exclude='./node_modules' --exclude='./package*.json' \
+            --exclude='./build.mjs' --exclude='./README.md' --exclude='*.heic' \
+            --exclude='./.ssr-tmp.cjs' . | tar -xf - -C _site
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
   deploy:
     needs: build

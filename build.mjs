@@ -78,6 +78,32 @@ for (const [from, to] of Object.entries(MOVED)) {
   fs.writeFileSync(`projects/${from}/index.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Moved</title><link rel="canonical" href="${url}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../${to}/"></head><body><p>This page moved to <a href="../${to}/">${url}</a>.</p></body></html>\n`);
 }
 
+// Custom "page not found" page. GitHub Pages serves it for any missing address,
+// at any depth, so it uses the site's full address as its base. It is a plain
+// page with no app script, and search engines are told not to index it.
+const notFound = tpl
+  .replace('{{BASE}}', `<base href="${SITE_URL}">`)
+  .replace(/<link rel="canonical"[^>]*>\n?/, '<meta name="robots" content="noindex">\n')
+  .replace(/<script src="assets\/app\.js[^"]*" defer><\/script>\n?/, '')
+  .replaceAll('{{OGIMAGE}}', 'William_Nuveen_Portrait.jpg').replaceAll('{{SLUG}}', '')
+  .replaceAll('{{SITE}}', SITE_URL).replaceAll('{{TITLE}}', 'Page not found – William Nuveen')
+  .replaceAll('{{DESCRIPTION}}', 'This page could not be found.')
+  .replaceAll('{{PATH}}', '').replaceAll('{{PAGE}}', 'notfound').replace('{{PRELOAD}}', '')
+  .replace('<!--APP-->', `<main id="main" style="min-height:100vh;display:flex;align-items:center;background:var(--navy);color:#fff">
+  <div class="wrap" style="text-align:center;width:100%">
+    <div class="label on-dark">Error 404 · Sheet not found</div>
+    <h1 class="h2" style="color:#fff;margin-bottom:18px">This page doesn't exist</h1>
+    <p class="body" style="color:rgba(255,255,255,.7);max-width:520px;margin:0 auto 32px">The link may be old, or the page may have moved. Try one of these instead.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-gold" href="./">Home</a>
+      <a class="btn btn-ghost" href="projects/">Projects</a>
+      <a class="btn btn-ghost" href="resume.html">Résumé</a>
+    </div>
+  </div>
+</main>`);
+fs.writeFileSync('404.html', notFound);
+console.log('Built 404.html');
+
 // 4. Search-engine files, built for whatever SITE_URL is.
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
