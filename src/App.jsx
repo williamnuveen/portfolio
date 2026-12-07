@@ -219,7 +219,7 @@ const TIMELINE = [
 // → Actions → Variables). Without it, the email links are simply left out.
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL || '';
 
-const RESUME ="William%20Nuveen%27s%20Resume%20%28Nov.%20%2726%29.pdf";
+const RESUME = "resume.pdf";
 const PRESS = [
   ['AstraZeneca','https://www.businesswire.com/news/home/20260127453159/en/Multiply-Labs-Announces-New-Collaboration-to-Automate-Cell-Therapy-Manufacturing-with-Robotics'],
   ['Legend Biotech','https://www.businesswire.com/news/home/20240924666477/en/Multiply-Labs-Announces-a-Collaboration-on-Automating-Cell-Therapy-Manufacturing-with-Legend-Biotech'],
@@ -1009,8 +1009,11 @@ const App = () => {
           </h1>
           </div>
           <div className="hero-logos" aria-label="Companies I've worked at">
-            {[['multiply-labs','Multiply Labs','https://www.multiplylabs.com/'],['ocado','Ocado Technology','https://www.ocadogroup.com/about-us/our-technology'],['neato','Neato Robotics','https://techcrunch.com/2023/05/01/neato-robotics-is-being-shut-down-after-18-years/']].map(([f,n,u]) =>
-              <a key={f} href={u} target="_blank" rel="noopener noreferrer" aria-label={n}><img src={`logos/${f}.png`} alt={n} className={'hl-' + f} /></a>)}
+            {/* Neato has shut down, so its logo links to William's own Neato project page */}
+            {[['multiply-labs','Multiply Labs','https://www.multiplylabs.com/'],['ocado','Ocado Technology','https://www.ocadogroup.com/about-us/our-technology'],['neato','Neato Robotics','projects/neato-vorwerk-robot-vacuums/'],['kohler','Kohler','https://www.kohler.com/']].map(([f,n,u]) =>
+              u.startsWith('http')
+                ? <a key={f} href={u} target="_blank" rel="noopener noreferrer" aria-label={n}><img src={`logos/${f}.png`} alt={n} className={'hl-' + f} /></a>
+                : <a key={f} href={u} aria-label={`${n} projects`}><img src={`logos/${f}.png`} alt={n} className={'hl-' + f} /></a>)}
           </div>
         </div>
       </section>
