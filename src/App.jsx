@@ -109,6 +109,9 @@ const careerPages = {
   }
 };
 
+// Smaller WebP copies, made from the originals by build.mjs. 800 px for cards,
+// 1600 px for galleries, 240 px for thumbnails. Full-screen views use the original.
+const sized = (f, w) => `img/${f.replace(/\.[^.]+$/, '')}-${w}.webp`;
 const thumbOf = f => 'thumbs/' + f.replace(/\.[^.]+$/, '.jpg');
 const aboutCategories = {
   Hiking:   { photos: ['Hiking_1.JPG','Hiking_2.JPG','Hiking_3.JPG','Hiking_4.JPG','Hiking_5.jpeg'], desc: 'Exploring trails across California and beyond.' },
@@ -154,7 +157,7 @@ const portfolioItems = [
        image:'Nexaro_NR1500.jpg', title:'Nexaro NR1500 Cleaning Robot', company:'Neato Robotics',
       images:['Nexaro_NR1500.jpg','Nexaro_2.jpg','Nexaro_3.jpg','Nexaro_4.jpg','Nexaro_7.jpg'],
       shortDescription:"Neato's first autonomous commercial cleaning robot",
-      longDescription:"At Neato, I was a key mechanical design engineer on the industrial robotic vacuum from concept through the first EVT phase. I designed, prototyped, and tested 3D printed parts for the robot's dustbin, filter, drivetrains, motors, wire layouts, and LiDAR covers. After Neato dissolved, the project was transferred to Vorwerk and now operates as 'Nexaro'." },
+      longDescription:"At Neato, I was a key mechanical design engineer on the company's first commercial robotic vacuum from concept through the first EVT phase. I designed, prototyped, and tested 3D printed parts for the robot's dustbin, filter, drivetrains, motors, wire layouts, and LiDAR covers. After Neato dissolved, the project was transferred to Vorwerk and now operates as 'Nexaro'." },
     { slug:'neato-mopping-robot', featured:true, career:'neato', results:["Designed Neato's first dual vacuum/mopping robotic system", "Designed its charging base station"],
        image:'Mopping_Robot.jpg', title:'Advanced Mopping Robot', company:'Neato Robotics',
       images:['Mopping_Robot.jpg','Mopping_Robot_4.jpg','Mopping_Robot_2.jpg'],
@@ -165,10 +168,10 @@ const portfolioItems = [
       images:['Neato_Parts.jpg','Neato_Filter.jpg','Neato_Drivetrain.jpg'],
       shortDescription:'Design improvements to Neato\'s flagship D8–D10 robots and Vorwerk\'s VR7, plus new brushes, filters and a redesigned drivetrain',
       longDescription:"At Neato, I worked on design improvements across the product line: Neato's flagship D8, D9 and D10 robot vacuums, Vorwerk's VR7, and accessories including new brush technologies, new filter accessories and a redesigned drivetrain.\n\nI specialized in plastic part design. I used Creo to design prototypes, 3D printing to verify functionality, and GD&T and injection molding fundamentals for manufacturing. I collaborated with our overseas manufacturing team to optimize injection molding tool designs, created GD&T drawings, conducted tolerance analyses, and ensured efficient assembly for robotic applications." },
-    { slug:'kohler-bath-spout-diverter', featured:false, career:'kohler', results:[],
+    { slug:'kohler-bath-spout-diverter', featured:false, career:'kohler', results:["Designed Kohler's first back-of-the-bath spout diverter", "Reduced water leakage with a redesigned o-ring interface", "Improved laminar flow aesthetics and lowered manufacturing cost"],
        image:'Kohler_Bath_Spout.png', title:'Kohler Bathroom Fixtures', company:'Kohler',
       images:['Kohler_Work.jpg','Kohler_Bath_Spout.png','Kohler_Bath_Spout_2.jpg','Kohler_Pres.jpg','Kohler_Pres_2.jpg'],
-      shortDescription:"Innovative bath spout diverter technology for Kohler Co.",
+      shortDescription:"Kohler's first back-of-the-bath spout diverter, from benchmarking to 3D-printed prototypes",
       longDescription:"As a product design engineering intern at Kohler, I designed the company's first back-of-the bath spout diverter. I benchmarked existing diverters, created a 3D model in SolidWorks, and iterated through Carbon 3D printing prototypes. My design improved laminar flow aesthetics, reduced leakages with a new o-ring design, and lowered manufacturing costs." },
 ];
 
@@ -379,16 +382,23 @@ const Photo = ({ src, alt, onOpen, style }) => {
   if (bad) return null;
   return (
     <button className="tile" style={style} onClick={() => onOpen(src)} aria-label={`Enlarge: ${alt}`}>
-      <SmartImg src={src} alt={alt} onError={() => setBad(true)} />
+      <SmartImg src={sized(src, 1600)} alt={alt} onError={() => setBad(true)} />
     </button>
   );
 };
 
 // ─── NAV (shared by home + career pages) ───────────────────
-const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
+const careerHref = key => `experience/${key}/`;
+// Scrolls to a section if this page has it, otherwise goes to it on the home page
+const goToSection = id => {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+  else window.location.href = './#' + id;
+};
+const Nav = ({ homeHref = './', page = 'home' }) => {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
-  const go = id => { setMenu(false); goTo(id); };
+  const go = id => { setMenu(false); goToSection(id); };
   useEffect(() => {
     if (!menu) return;
     const onKey = e => { if (e.key === 'Escape') setMenu(false); };
@@ -408,11 +418,9 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
   return (
     <header className="site-header">
       <nav className="nav" aria-label="Main">
-        <a href={homeHref} className="logo" aria-label="William Nuveen, home" onClick={e => { if (onBack) { e.preventDefault(); onBack(); } }}>W<span>N</span></a>
+        <a href={homeHref} className="logo" aria-label="William Nuveen, home">W<span>N</span></a>
         <div className="nav-links">
-          {onBack
-            ? <button className="nav-link" onClick={onBack}>← Back</button>
-            : <a href={homeHref} className="nav-link hide-sm">Home</a>}
+          <a href={homeHref} className="nav-link hide-sm">Home</a>
           <div className={'dropdown' + (open ? ' open' : '')} onMouseLeave={() => setOpen(false)}>
             <button className="dropdown-trigger" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(o => !o)}>
               Experience
@@ -420,17 +428,16 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
             </button>
             <div className="dropdown-menu"><div className="dropdown-menu-inner">
               {Object.entries(careerPages).map(([key, c], i) => (
-                <button key={key} className={'dropdown-item' + (i === 0 ? ' featured' : '')}
-                        onClick={() => { setOpen(false); onCareer(key); }}>
+                <a key={key} className={'dropdown-item' + (i === 0 ? ' featured' : '')} href={careerHref(key)}>
                   {i === 0 ? '✦ ' : ''}{c.company}
-                </button>
+                </a>
               ))}
             </div></div>
           </div>
           <a className="nav-link" href="projects/" aria-current={page === 'projects' ? 'page' : undefined}>Projects</a>
           <a className="nav-link hide-sm" href="play/" aria-current={page === 'play' ? 'page' : undefined}>Play</a>
           <a className="nav-link hide-sm" href="resume.html" aria-current={page === 'resume' ? 'page' : undefined}>Résumé</a>
-          <button className="nav-link nav-cta" onClick={() => goTo('contact')}>Contact</button>
+          <button className="nav-link nav-cta" onClick={() => goToSection('contact')}>Contact</button>
         </div>
         <button className="menu-btn" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(m => !m)}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -440,10 +447,10 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
       </nav>
       {menu && (
         <div className="mobile-menu" id="mobile-menu">
-          {onBack && <button className="mm-item" onClick={() => { setMenu(false); onBack(); }}>← Back to home</button>}
+          <a className="mm-item" href={homeHref} onClick={() => setMenu(false)}>Home</a>
           <div className="mm-group">Experience</div>
           {Object.entries(careerPages).map(([key, c]) => (
-            <button key={key} className="mm-item mm-sub" onClick={() => { setMenu(false); onCareer(key); }}>{c.company}</button>
+            <a key={key} className="mm-item mm-sub" href={careerHref(key)}>{c.company}</a>
           ))}
           <a className="mm-item" href="projects/">Projects</a>
           <a className="mm-item" href="play/">Play</a>
@@ -459,7 +466,7 @@ const Nav = ({ onBack, onCareer, goTo, homeHref = '#', page = 'home' }) => {
 const projectHref = p => `projects/${p.slug}/`;
 const ProjectCard = ({ p }) => (
   <a className="pcard" href={projectHref(p)}>
-    <div className="pcard-img"><SmartImg src={p.image} alt="" /></div>
+    <div className="pcard-img"><SmartImg src={sized(p.image, 800)} alt="" /></div>
     <div className="pcard-body">
       <div className="card-company">{p.company}</div>
       <h3 className="card-title">{p.title}</h3>
@@ -499,7 +506,7 @@ const HeroSheets = () => {
   const swipe = useSwipe(d => go(d));
   const cur = SHEETS[i];
   return (
-    <div className="hs" onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setTilt({ x: 0, y: 0 }); }}>
+    <div className="hs" onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setTilt({ x: 0, y: 0 }); }}>
       <div className="hs-name" aria-hidden="true">William Nuveen</div>
       <button className="hs-arrow hs-prev" onClick={() => go(-1)} aria-label="Previous drawing">‹</button>
       <div className="hs-stage" onPointerMove={onMove} {...swipe}
@@ -519,7 +526,7 @@ const HeroSheets = () => {
               <span className="hs-tb">
                 <span className="hs-cell hs-title"><i>Title</i>{s.title}</span>
                 <span className="hs-cell"><i>Dwg no.</i>{s.dwg}</span>
-                <span className="hs-cell"><i>Scale</i>1 : 1</span>
+                <span className="hs-cell hs-client"><i>Company</i>{s.co}</span>
                 <span className="hs-cell"><i>Sheet</i>{k + 1} of {n}</span>
               </span>
             </button>
@@ -545,11 +552,19 @@ const GRID_TAGS = {
   'multiply-labs-cell-therapy-cluster': 'Customer deployments',
   'ocado-depalletizing-robot': 'Warehouse robotics',
   'neato-mopping-robot': 'Consumer robotics',
-  'nexaro-nr1500': 'Consumer robotics',
+  'nexaro-nr1500': 'Commercial robotics',
   'depth-camera-system': 'Vision hardware',
   'neato-vorwerk-robot-vacuums': 'Drivetrain & accessories',
 };
-const webImg = f => 'web/' + f.replace(/\.[^.]+$/, '.jpg');
+// One-line result under each card on the home page
+const GRID_RESULTS = {
+  'multiply-labs-consumables': 'Customer assembly time cut from 15 minutes to 2, and a pumping part from $100 to $4 per use.',
+  'multiply-labs-cell-therapy-cluster': '12-day customer pilot at 6 batches a day, with a 100% batch success rate.',
+  'ocado-depalletizing-robot': 'Pick-and-place accuracy raised from 75% to 98%, handling cases up to 80 lb.',
+  'nexaro-nr1500': "Drivetrain, chassis and dustbin for Neato's first commercial robotic vacuum.",
+};
+// Real image sizes (measured by build.mjs) so the page doesn't jump as photos load
+const IMG_SIZES = process.env.IMG_SIZES || {};
 const ProjectGrid = () => {
   const items = GRID_SLUGS.map(sl => portfolioItems.find(p => p.slug === sl)).filter(Boolean);
   const cols = [items.filter((_, k) => k % 2 === 0), items.filter((_, k) => k % 2 === 1)];
@@ -560,9 +575,10 @@ const ProjectGrid = () => {
           {col.map(p => (
             <FadeUp key={p.slug}>
               <a className="mcard" href={projectHref(p)}>
-                <span className="mcard-img"><img src={webImg(p.image)} alt="" loading="lazy" /></span>
+                <span className="mcard-img"><img src={sized(p.image, 800)} alt="" loading="lazy" width={(IMG_SIZES[p.image] || [])[0]} height={(IMG_SIZES[p.image] || [])[1]} /></span>
                 <span className="mcard-title">{p.title}</span>
                 <span className="mcard-tag">{p.company} · {GRID_TAGS[p.slug]}</span>
+                {GRID_RESULTS[p.slug] && <span className="mcard-result">{GRID_RESULTS[p.slug]}</span>}
               </a>
             </FadeUp>
           ))}
@@ -583,7 +599,7 @@ const Gallery = ({ images, title, captions }) => {
     <div className="pp-gallery">
       <div className="pm-stage" {...swipe}>
         <button className="pm-stage-img" onClick={() => setZoom(true)} aria-label={`View photo ${i + 1} of ${n} full screen`}>
-          <SmartImg key={images[i]} src={images[i]} alt={`${title}, photo ${i + 1}`} eager />
+          <SmartImg key={images[i]} src={sized(images[i], 1600)} alt={(captions && captions[i]) || `${title}, photo ${i + 1}`} eager />
         </button>
         <GalleryNav i={i} n={n} go={go} />
       </div>
@@ -592,7 +608,7 @@ const Gallery = ({ images, title, captions }) => {
         <div className="pm-thumbs" role="group" aria-label="Choose a photo">
           {images.map((src, j) => (
             <button key={src} className={'pm-thumb' + (j === i ? ' on' : '')} aria-label={`Photo ${j + 1}`} aria-current={j === i ? 'true' : undefined} onClick={() => setI(j)}>
-              <SmartImg src={src} alt="" />
+              <SmartImg src={sized(src, 240)} alt="" />
             </button>
           ))}
         </div>
@@ -602,9 +618,22 @@ const Gallery = ({ images, title, captions }) => {
   );
 };
 
+const ContactBand = () => (
+  <section id="contact" className="pp-contact">
+    <div className="wrap">
+      <h2 className="serif">Working on something similar?</h2>
+      <p>Open to consulting on product design, consumables engineering, and robotics hardware.</p>
+      <div className="pp-contact-btns">
+        {CONTACT_EMAIL && <a className="btn btn-gold" href={`mailto:${CONTACT_EMAIL}?subject=Consulting%20inquiry`}>Email William</a>}
+        <a className="btn btn-ghost" href="https://www.linkedin.com/in/williamnuveen/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+);
+
 const Footer = () => (
   <footer>
-    <p>© 2026 William Nuveen. All rights reserved.</p>
+    <p>© {process.env.BUILD_YEAR} William Nuveen. All rights reserved.</p>
     <div style={{ display: 'flex', gap: 20 }}>
       {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>Email</a>}
       <a href="https://github.com/williamnuveen" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -634,30 +663,32 @@ const YouTube = ({ id, title, poster, start, caption }) => {
 };
 
 // ─── CAREER PAGE ───────────────────────────────────────────
-const CareerPage = ({ pageKey, onClose, goHome }) => {
+// Each job has its own page at experience/<key>/
+const CareerPage = ({ pageKey: key }) => {
   const [lb, setLb] = useState(null);
-  const [key, setKey] = useState(pageKey);
-  const scroller = useRef(null);
-  useOverlay(lb ? null : onClose, scroller);
   const data = careerPages[key];
-  if (!data) return null;
   const photos = PHOTO_SLOTS[key] || [];
-  const switchTo = k => { setKey(k); scroller.current && scroller.current.scrollTo(0, 0); };
+  const projects = portfolioItems.filter(p => p.career === key);
 
   return (
-    <div className="career" ref={scroller} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${data.company} career page`}>
-      <Nav onBack={onClose} onCareer={switchTo} goTo={goHome} />
-      <div className="career-hero" style={{ background: 'var(--navy)', padding: '80px 48px 60px', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ maxWidth: 860, margin: '0 auto', position: 'relative' }}>
-          <div className="label on-dark" style={{ fontSize: '1rem', letterSpacing: '.16em' }}>{data.company}</div>
-          <div style={{ fontSize: '.85rem', color: 'rgba(255,255,255,.55)', marginBottom: 16 }}>{data.location} · {data.dates}</div>
-          <h1 className="serif" style={{ fontWeight: 400, fontSize: 'clamp(2rem,5vw,3.5rem)', color: '#fff', lineHeight: 1.05, marginBottom: 20 }}>{data.role}</h1>
-          <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,.65)', fontWeight: 300, maxWidth: 600 }}>{data.tagline}</p>
+    <div>
+      <a className="skip" href={careerHref(key) + '#main'}>Skip to content</a>
+      <Nav page="career" />
+      <main id="main">
+      <header className="pp-hero">
+        <div className="wrap" style={{ maxWidth: 908 }}>
+          <nav className="pp-crumbs" aria-label="Breadcrumb">
+            <a href="./">Home</a><span aria-hidden="true">/</span><a href="./#timeline">Experience</a>
+          </nav>
+          <div className="label on-dark">{data.company}</div>
+          <h1 className="serif">{data.role}</h1>
+          <p>{data.tagline}</p>
+          <div className="cp-meta">{data.location} · {data.dates}</div>
         </div>
-      </div>
+      </header>
       {key === 'multiply-labs' && <>
         <MultiplyLabsSection />
-        <figure className="ml-band"><img src="Multiply_Labs_Cluster.jpg" alt="William looking into a Multiply Labs robotic cell-therapy manufacturing cluster" loading="lazy" /></figure>
+        <figure className="ml-band"><img src={sized('Multiply_Labs_Cluster.jpg', 1600)} alt="William looking into a Multiply Labs robotic cell-therapy manufacturing cluster" loading="lazy" /></figure>
       </>}
       <div style={{ maxWidth: 860, margin: '0 auto', padding: '48px 24px 80px' }}>
         {data.highlights && (
@@ -698,57 +729,24 @@ const CareerPage = ({ pageKey, onClose, goHome }) => {
           </div>
         )}
       </div>
+      {projects.length > 0 && (
+        <section className="cp-projects" aria-labelledby="cp-projects-title">
+          <div className="wrap">
+            <h2 id="cp-projects-title" className="pp-h2">Projects at {data.company}</h2>
+            <div className="cards">{projects.map(p => <ProjectCard key={p.slug} p={p} />)}</div>
+          </div>
+        </section>
+      )}
+      <ContactBand />
+      </main>
+      <Footer />
       {lb && <Lightbox images={photos} start={photos.indexOf(lb)} onClose={() => setLb(null)} />}
     </div>
   );
 };
 
-// ─── PARALLAX PHOTO ────────────────────────────────────────
-// The photo moves slower than the page while scrolling (like jamesbryant.engineer).
-const ParallaxBand = ({ id, src, alt }) => {
-  const box = useRef(null);
-  const img = useRef(null);
-  useEffect(() => {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const el = box.current, im = img.current;
-      if (!el || !im) return;
-      const r = el.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.bottom < 0 || r.top > vh) return;
-      const progress = (vh - r.top) / (vh + r.height);       // 0 entering → 1 leaving
-      const travel = r.height * 0.28;                       // how far the photo drifts
-      im.style.transform = `translate3d(0, ${((progress - 0.5) * travel).toFixed(1)}px, 0)`;
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
-  }, []);
-  return (
-    <figure id={id} className="hero-band" ref={box}>
-      <img ref={img} src={src} alt={alt} decoding="async" />
-    </figure>
-  );
-};
-
 // ─── CAREER TIMELINE ───────────────────────────────────────
-const Timeline = ({ onCareer }) => {
-  const scroller = useRef(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
-  const update = () => {
-    const el = scroller.current; if (!el) return;
-    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
-  };
-  useEffect(() => {
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-  const nudge = dir => scroller.current && scroller.current.scrollBy({ left: dir * 300, behavior: 'smooth' });
-  return (
+const Timeline = () => (
     <section id="timeline" className="tl-section" aria-labelledby="tl-title">
       <div className="wrap">
         <div className="tl-head">
@@ -756,12 +754,7 @@ const Timeline = ({ onCareer }) => {
             <div className="label">Career timeline</div>
             <h2 id="tl-title" className="h2">From intern to senior engineer</h2>
           </div>
-          <div className="tl-arrows" hidden={edge.start && edge.end}>
-            <button className="tl-arrow" aria-label="Scroll timeline back" disabled={edge.start} onClick={() => nudge(-1)}>←</button>
-            <button className="tl-arrow" aria-label="Scroll timeline forward" disabled={edge.end} onClick={() => nudge(1)}>→</button>
-          </div>
         </div>
-        <div className="tl-scroll" ref={scroller} onScroll={update} tabIndex={0} aria-label="Career timeline, scrolls sideways">
           <ol className="tl">
             {TIMELINE.map(({ year, now, items }) => (
               <li key={year} className={'tl-col' + (now ? ' now' : '')}>
@@ -774,7 +767,7 @@ const Timeline = ({ onCareer }) => {
                       <span className="tl-kind">{it.kind}</span>
                       <b>{it.title}</b>
                       {it.sub && <span className="tl-sub">{it.sub}</span>}
-                      {it.page && <button className="tl-link" onClick={() => onCareer(it.page)}>Read more →</button>}
+                      {it.page && <a className="tl-link" href={careerHref(it.page)} aria-label={`Read more about ${it.title}, ${it.sub}`}>Read more →</a>}
                       {it.project && <a className="tl-link" href={`projects/${it.project}/`}>View project →</a>}
                     </li>
                   ))}
@@ -782,11 +775,9 @@ const Timeline = ({ onCareer }) => {
               </li>
             ))}
           </ol>
-        </div>
       </div>
     </section>
-  );
-};
+);
 
 // ─── SECTIONS ──────────────────────────────────────────────
 const ML_PHOTOS = ['Multiply_Labs_Cluster_Exterior.jpg', 'Multiply_Labs_Robot_Arm.jpg', 'Multiply_Labs_Team_1.jpg', 'Multiply_Labs_Cluster_Floor.jpg', 'Multiply_Labs_4.jpg', 'Multiply_Labs_1.jpg'];
@@ -981,21 +972,16 @@ const AboutSection = () => {
 
 // ─── APP ───────────────────────────────────────────────────
 const App = () => {
-  const [career, setCareer] = useState(null);
-  const goTo = id => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-  const goFromCareer = id => { setCareer(null); setTimeout(() => goTo(id), 60); };
+  // Old links to a job (/#career-ocado) forward to its page
   useEffect(() => {
     const m = window.location.hash.match(/^#career-(.+)$/);
-    if (m && careerPages[m[1]]) setCareer(m[1]);
+    if (m && careerPages[m[1]]) window.location.replace(careerHref(m[1]));
   }, []);
 
   return (
     <div>
       <a className="skip" href="#main">Skip to content</a>
-      <Nav onCareer={setCareer} goTo={goTo} />
+      <Nav homeHref="#" />
 
       <main id="main">
       <section className="hero hero-sheets">
@@ -1018,7 +1004,7 @@ const App = () => {
         </div>
       </section>
 
-      <Timeline onCareer={setCareer} />
+      <Timeline />
 
       <section id="portfolio" className="section">
         <div className="wrap">
@@ -1055,19 +1041,16 @@ const App = () => {
 
       <Footer />
 
-      {career && <CareerPage pageKey={career} onClose={() => setCareer(null)} goHome={goFromCareer} />}
     </div>
   );
 };
 
 // ─── PLAY PAGE ─────────────────────────────────────────────
 const PlayPage = () => {
-  const toHome = id => { window.location.href = './#' + id; };
-  const toCareer = key => { window.location.href = './#career-' + key; };
   return (
     <div>
-      <a className="skip" href="#main">Skip to content</a>
-      <Nav onCareer={toCareer} goTo={toHome} homeHref="./" page="play" />
+      <a className="skip" href="play/#main">Skip to content</a>
+      <Nav page="play" />
       <main id="main" className="play-main">
         <AboutSection />
       </main>
@@ -1077,4 +1060,4 @@ const PlayPage = () => {
 };
 
 export default App;
-export { STATS, PlayPage, YouTube, CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };
+export { STATS, PlayPage, CareerPage, ContactBand, careerHref, sized, YouTube, CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME, portfolioItems, ProjectCard, Gallery, Footer, FadeUp, projectHref };

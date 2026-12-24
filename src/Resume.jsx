@@ -1,5 +1,5 @@
 import React from 'react';
-import { CONTACT_EMAIL, Nav, careerPages, experiences, SKILL_GROUPS, RESUME } from './App.jsx';
+import { CONTACT_EMAIL, Nav, Footer, careerHref, careerPages, experiences, SKILL_GROUPS, RESUME } from './App.jsx';
 
 // Résumé page (resume.html). Experience bullets come from careerPages in App.jsx,
 // so the résumé and the career pages stay in sync.
@@ -31,12 +31,10 @@ const Row = ({ left, right, as: Tag = 'div', className }) => (
 );
 
 const ResumePage = () => {
-  const toHome = id => { window.location.href = './#' + id; };
-  const toCareer = key => { window.location.href = './#career-' + key; };
   return (
     <div>
       <a className="skip" href="#main">Skip to content</a>
-      <Nav onCareer={toCareer} goTo={toHome} homeHref="./" page="resume" />
+      <Nav page="resume" />
       <main id="main">
         <header className="rs-hero">
           <div className="rs-wrap">
@@ -76,7 +74,7 @@ const ResumePage = () => {
                         </div>
                       );
                     })}
-                    <a className="rs-more" href={'./#career-' + job.pageKey}>The full story at {page.company} →</a>
+                    <a className="rs-more" href={careerHref(job.pageKey)}>The full story at {page.company} →</a>
                   </article>
                 );
               })}
@@ -123,14 +121,7 @@ const ResumePage = () => {
         </div>
       </main>
 
-      <footer>
-        <p>© 2026 William Nuveen. All rights reserved.</p>
-        <div style={{ display: 'flex', gap: 20 }}>
-          {CONTACT_EMAIL && <a href={MAILTO}>Email</a>}
-          <a href="https://github.com/williamnuveen" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/williamnuveen/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { hydrateRoot } from 'react-dom/client';
-import App, { PlayPage } from './App.jsx';
+import App, { PlayPage, CareerPage } from './App.jsx';
 import ResumePage from './Resume.jsx';
 import { ProjectPage, ProjectsIndex } from './Projects.jsx';
 
@@ -9,5 +9,6 @@ const Page = page === 'resume' ? ResumePage
   : page === 'project' ? () => <ProjectPage slug={slug} />
   : page === 'projects' ? ProjectsIndex
   : page === 'play' ? PlayPage
+  : page === 'career' ? () => <CareerPage pageKey={slug} />
   : App;
 hydrateRoot(document.getElementById('root'), <Page />);
