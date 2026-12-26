@@ -605,6 +605,14 @@ a.pcard{text-decoration:none;color:inherit}
 }
 @media (min-width:701px) and (max-height:760px){.hs-tb{grid-template-columns:1fr auto auto}.hs-cell:nth-child(2){display:none}}
 @media print{.js .fade-up{opacity:1;transform:none}}
+
+/* case study on a project page */
+.pp-case{margin-top:64px;padding-top:40px;border-top:1px solid rgba(26,35,50,.12)}
+.pp-case dl>div{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:18px 0;border-top:1px solid rgba(26,35,50,.08)}
+.pp-case dl>div:first-child{border-top:0}
+.pp-case dt{font-weight:500;color:var(--navy);line-height:1.7}
+.pp-case dd{max-width:65ch}
+@media (max-width:700px){.pp-case dl>div{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body data-page="{{PAGE}}" data-slug="{{SLUG}}">

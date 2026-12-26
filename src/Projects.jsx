@@ -42,6 +42,16 @@ export const ProjectPage = ({ slug }) => {
             )}
           </div>
 
+          {p.caseStudy && (
+            <section className="pp-case" aria-labelledby="case-title">
+              <div className="label">Case study</div>
+              <h2 id="case-title" className="pp-h2">{p.caseStudy.title}</h2>
+              <dl>
+                {p.caseStudy.steps.map(([h, t]) => <div key={h}><dt>{h}</dt><dd className="body">{t}</dd></div>)}
+              </dl>
+            </section>
+          )}
+
           {p.videos && p.videos.length > 0 && (
             <section className="pp-videos">
               <h2 className="pp-h2">In action</h2>
